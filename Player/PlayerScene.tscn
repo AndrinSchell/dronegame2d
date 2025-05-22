@@ -1,0 +1,63 @@
+[gd_scene load_steps=10 format=3 uid="uid://d2pa7k88i58e0"]
+
+[ext_resource type="Script" uid="uid://bwmpiscucyobc" path="res://Player/Scripts/PlayerController.gd" id="1_ihrqt"]
+[ext_resource type="Texture2D" uid="uid://bb32sl7yvwere" path="res://Spritesheets/Player/drone1-Sheet.png" id="1_y8fci"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_y8fci"]
+radius = 7.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ihrqt"]
+atlas = ExtResource("1_y8fci")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rded7"]
+atlas = ExtResource("1_y8fci")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h43k5"]
+atlas = ExtResource("1_y8fci")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rldes"]
+atlas = ExtResource("1_y8fci")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b3kip"]
+atlas = ExtResource("1_y8fci")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_yjw77"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ihrqt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rded7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h43k5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rldes")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b3kip")
+}],
+"loop": true,
+"name": &"fly",
+"speed": 6.0
+}]
+
+[node name="CharacterBody2D" type="CharacterBody2D"]
+script = ExtResource("1_ihrqt")
+
+[node name="Collision" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_y8fci")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_yjw77")
+animation = &"fly"
+autoplay = "fly"
+frame_progress = 0.635247
+speed_scale = 5.0
