@@ -50,6 +50,7 @@ animations = [{
 }]
 
 [node name="CharacterBody2D" type="CharacterBody2D"]
+motion_mode = 1
 script = ExtResource("1_ihrqt")
 
 [node name="Collision" type="CollisionShape2D" parent="."]
