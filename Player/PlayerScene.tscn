@@ -50,6 +50,7 @@ animations = [{
 }]
 
 [node name="CharacterBody2D" type="CharacterBody2D"]
+z_index = 1
 motion_mode = 1
 script = ExtResource("1_ihrqt")
 
@@ -57,6 +58,7 @@ script = ExtResource("1_ihrqt")
 shape = SubResource("CircleShape2D_y8fci")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+rotation = 1.5708
 sprite_frames = SubResource("SpriteFrames_yjw77")
 animation = &"fly"
 autoplay = "fly"
