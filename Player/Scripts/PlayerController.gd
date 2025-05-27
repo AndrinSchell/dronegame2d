@@ -1,8 +1,9 @@
 extends CharacterBody2D
 
-
 const SPEED = 400.0
 const ACCELERATION = 0.05
+
+@onready var Turret = $AnimatedSprite2D/Sprite2D
 
 func _physics_process(delta: float) -> void:
 
@@ -18,6 +19,11 @@ func _physics_process(delta: float) -> void:
 	input_vector = Input.get_vector("MoveLeft", "MoveRight", "MoveForward", "MoveBackward")
 	input_vector = input_vector.normalized()
 	
-	look_at(get_global_mouse_position())
+	Turret.rotation = get_angle_to(get_global_mouse_position())
+	
+	look_at(position + velocity)
+	
+	
+	
 	velocity = velocity.lerp(input_vector * SPEED, ACCELERATION)
 	move_and_slide()
