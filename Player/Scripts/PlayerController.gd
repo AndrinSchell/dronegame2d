@@ -2,7 +2,8 @@ extends CharacterBody2D
 class_name PlayerController
 
 # Movement
-const SPEED = 500.0
+const SPEED = 400.0
+const BOOSTSPEED = 800.0
 const ACCELERATION = 0.01
 
 # Combat
@@ -21,6 +22,9 @@ func _physics_process(delta: float) -> void:
 	Turret.rotation = get_angle_to(get_global_mouse_position())
 	
 	look_at(position + velocity)
-		
-	velocity = velocity.lerp(input_vector * SPEED, ACCELERATION)
+	
+	if Input.is_action_pressed("Boost"):
+		velocity = velocity.lerp(input_vector * BOOSTSPEED, ACCELERATION)
+	else:
+		velocity = velocity.lerp(input_vector * SPEED, ACCELERATION)
 	move_and_slide()
