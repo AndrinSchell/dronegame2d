@@ -1,12 +1,13 @@
-[gd_scene load_steps=2 format=3 uid="uid://dfgk6rl7h47y8"]
+[gd_scene load_steps=3 format=3 uid="uid://dfgk6rl7h47y8"]
 
 [ext_resource type="PackedScene" uid="uid://d2pa7k88i58e0" path="res://Player/PlayerScene.tscn" id="1_kyxg0"]
+[ext_resource type="PackedScene" uid="uid://tinyxkhyp4vh" path="res://Enemies/EnemyController.tscn" id="2_mc20k"]
 
 [node name="Node2D" type="Node2D"]
 
-[node name="CharacterBody2D" parent="." instance=ExtResource("1_kyxg0")]
+[node name="Player" parent="." instance=ExtResource("1_kyxg0")]
 
-[node name="Camera2D" type="Camera2D" parent="CharacterBody2D"]
+[node name="Camera2D" type="Camera2D" parent="Player"]
 zoom = Vector2(4, 4)
 process_callback = 0
 position_smoothing_enabled = true
@@ -16,3 +17,15 @@ position_smoothing_speed = 10.0
 custom_minimum_size = Vector2(100, 1000)
 offset_right = 40.0
 offset_bottom = 40.0
+
+[node name="FollowEnemy1" parent="." instance=ExtResource("2_mc20k")]
+position = Vector2(-231, -35)
+
+[node name="FollowEnemy3" parent="." instance=ExtResource("2_mc20k")]
+position = Vector2(-232, 40)
+
+[node name="FollowEnemy4" parent="." instance=ExtResource("2_mc20k")]
+position = Vector2(-179, -1)
+
+[node name="FollowEnemy2" parent="." instance=ExtResource("2_mc20k")]
+position = Vector2(-232, 0)

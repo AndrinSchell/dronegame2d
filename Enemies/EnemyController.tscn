@@ -1,0 +1,70 @@
+[gd_scene load_steps=11 format=3 uid="uid://tinyxkhyp4vh"]
+
+[ext_resource type="Script" uid="uid://g0gusbeuan1c" path="res://Enemies/EnemyController.gd" id="1_ugcs5"]
+[ext_resource type="Texture2D" uid="uid://c4uvn6rw2w5dq" path="res://Spritesheets/Enemies/drone2e/drone2e-Sheet.png" id="1_vkskr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ugcs5"]
+size = Vector2(18, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gpejw"]
+atlas = ExtResource("1_vkskr")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e1rkg"]
+atlas = ExtResource("1_vkskr")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3gkfy"]
+atlas = ExtResource("1_vkskr")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mjkd0"]
+atlas = ExtResource("1_vkskr")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qnw6e"]
+atlas = ExtResource("1_vkskr")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_77iyr"]
+atlas = ExtResource("1_vkskr")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_208tp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gpejw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e1rkg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3gkfy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mjkd0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qnw6e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_77iyr")
+}],
+"loop": true,
+"name": &"default",
+"speed": 6.0
+}]
+
+[node name="CharacterBody2D" type="CharacterBody2D"]
+script = ExtResource("1_ugcs5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_ugcs5")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+rotation = 1.5708
+sprite_frames = SubResource("SpriteFrames_208tp")
+autoplay = "default"
+frame_progress = 0.1764
+speed_scale = 5.0

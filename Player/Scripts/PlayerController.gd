@@ -1,21 +1,18 @@
 extends CharacterBody2D
+class_name PlayerController
 
-const SPEED = 400.0
+# Movement
+const SPEED = 500.0
 const ACCELERATION = 0.01
 
+# Combat
 @onready var Turret = $AnimatedSprite2D/Turret
-@onready var DebugTarget = $DebugTarget
 
+
+func _ready() -> void:
+	GameManager.Player = self
 
 func _physics_process(delta: float) -> void:
-
-	#var direction := Input.get_vector("MoveLeft", "MoveRight", "MoveForward", "MoveBackward")
-	#if direction:
-		#velocity = direction * SPEED
-	#else:
-		#velocity.x = move_toward(velocity.x, 0, SPEED)
-		#velocity.y = move_toward(velocity.y, 0, SPEED)
-	#rotation = velocity.angle() 
 	
 	var input_vector = Vector2.ZERO
 	input_vector = Input.get_vector("MoveLeft", "MoveRight", "MoveForward", "MoveBackward")

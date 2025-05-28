@@ -1,10 +1,9 @@
-[gd_scene load_steps=13 format=3 uid="uid://d2pa7k88i58e0"]
+[gd_scene load_steps=12 format=3 uid="uid://d2pa7k88i58e0"]
 
 [ext_resource type="Script" uid="uid://bwmpiscucyobc" path="res://Player/Scripts/PlayerController.gd" id="1_ihrqt"]
 [ext_resource type="Texture2D" uid="uid://bb32sl7yvwere" path="res://Spritesheets/Player/drone1-Sheet.png" id="1_y8fci"]
 [ext_resource type="Script" uid="uid://ckt2aq5dq2nr" path="res://Player/animated_sprite_2d.gd" id="3_rded7"]
 [ext_resource type="Texture2D" uid="uid://8l1vm3xppiux" path="res://Spritesheets/Player/drone1-turret.png" id="4_h43k5"]
-[ext_resource type="Texture2D" uid="uid://cmxiykr0cm2kh" path="res://Spritesheets/DEBUG/Debug_Target.png" id="5_rldes"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_y8fci"]
 radius = 7.0
@@ -74,7 +73,3 @@ z_index = 1
 rotation = -1.5708
 texture = ExtResource("4_h43k5")
 offset = Vector2(0, -2)
-
-[node name="DebugTarget" type="Sprite2D" parent="."]
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("5_rldes")
