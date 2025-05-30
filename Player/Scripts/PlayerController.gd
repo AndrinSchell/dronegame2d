@@ -4,7 +4,7 @@ class_name PlayerController
 # Movement
 const SPEED = 400.0
 const BOOSTSPEED = 800.0
-const ACCELERATION = 0.01
+const ACCELERATION = 0.02
 
 # Combat
 @onready var Turret = $AnimatedSprite2D/Turret
@@ -12,12 +12,17 @@ const ACCELERATION = 0.01
 
 func _ready() -> void:
 	GameManager.Player = self
+	velocity = Vector2.UP
 
 func _physics_process(delta: float) -> void:
 	
 	var input_vector = Vector2.ZERO
 	input_vector = Input.get_vector("MoveLeft", "MoveRight", "MoveForward", "MoveBackward")
+	if input_vector.is_zero_approx():
+		input_vector = velocity
 	input_vector = input_vector.normalized()
+	
+
 	
 	Turret.rotation = get_angle_to(get_global_mouse_position())
 	
