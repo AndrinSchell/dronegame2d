@@ -8,6 +8,7 @@ const ACCELERATION = 0.02
 
 # Combat
 @onready var Turret = $AnimatedSprite2D/Turret
+@onready var health_component = $HealthComponent
 
 
 func _ready() -> void:
@@ -15,14 +16,11 @@ func _ready() -> void:
 	velocity = Vector2.UP
 
 func _physics_process(delta: float) -> void:
-	
 	var input_vector = Vector2.ZERO
 	input_vector = Input.get_vector("MoveLeft", "MoveRight", "MoveForward", "MoveBackward")
 	if input_vector.is_zero_approx():
 		input_vector = velocity
 	input_vector = input_vector.normalized()
-	
-
 	
 	Turret.rotation = get_angle_to(get_global_mouse_position())
 	
@@ -33,3 +31,26 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity = velocity.lerp(input_vector * SPEED, ACCELERATION)
 	move_and_slide()
+
+
+
+
+
+
+
+
+func _on_health_component_on_health_depleted() -> void:
+	print("DEATH")
+	get_tree().reload_current_scene()
+
+
+func _on_health_component_on_health_changed() -> void:
+	print(health_component.current_health)
+
+
+func _on_area_2d_body_entered(body: Node2D) -> void:
+	if not body.get_groups().has("Enemy"):
+		print("overlap but not enemy")
+		return
+	health_component._updateHealth(-10.0)
+	return

@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://ckxdsibmp45ls"]
+
+[ext_resource type="Script" uid="uid://csw1w61injm7j" path="res://System/Scripts/hurtbox_component.gd" id="1_n385x"]
+
+[node name="Area2D" type="Area2D"]
+script = ExtResource("1_n385x")
