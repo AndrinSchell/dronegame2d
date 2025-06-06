@@ -5,6 +5,7 @@ class_name PlayerController
 const SPEED = 400.0
 const BOOSTSPEED = 800.0
 const ACCELERATION = 0.02
+@export var isAutoFly : bool = true
 
 # Combat
 @onready var Turret = $AnimatedSprite2D/Turret
@@ -18,7 +19,7 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	var input_vector = Vector2.ZERO
 	input_vector = Input.get_vector("MoveLeft", "MoveRight", "MoveForward", "MoveBackward")
-	if input_vector.is_zero_approx():
+	if input_vector.is_zero_approx() and isAutoFly:
 		input_vector = velocity
 	input_vector = input_vector.normalized()
 	

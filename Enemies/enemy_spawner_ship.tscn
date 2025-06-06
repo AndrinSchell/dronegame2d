@@ -1,0 +1,142 @@
+[gd_scene load_steps=20 format=3 uid="uid://c17eunnepequf"]
+
+[ext_resource type="Texture2D" uid="uid://cs0i0a2hifbwd" path="res://Spritesheets/Enemies/spawnership/spawnership-Sheet.png" id="1_7ayw1"]
+[ext_resource type="Script" uid="uid://cg6tjch0t42fq" path="res://Enemies/enemy_spawner_ship.gd" id="1_hc0fm"]
+[ext_resource type="PackedScene" uid="uid://4f665v5ew3kn" path="res://System/Scripts/enemy_spawner_component.tscn" id="2_hciwn"]
+[ext_resource type="PackedScene" uid="uid://tinyxkhyp4vh" path="res://Enemies/EnemyController.tscn" id="3_hc0fm"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b6516"]
+atlas = ExtResource("1_7ayw1")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hciwn"]
+atlas = ExtResource("1_7ayw1")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hc0fm"]
+atlas = ExtResource("1_7ayw1")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nrpjm"]
+atlas = ExtResource("1_7ayw1")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ws7tk"]
+atlas = ExtResource("1_7ayw1")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nb626"]
+atlas = ExtResource("1_7ayw1")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_equ0t"]
+atlas = ExtResource("1_7ayw1")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hdndt"]
+atlas = ExtResource("1_7ayw1")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7fcye"]
+atlas = ExtResource("1_7ayw1")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jkkdf"]
+atlas = ExtResource("1_7ayw1")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dxit3"]
+atlas = ExtResource("1_7ayw1")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lcm5c"]
+atlas = ExtResource("1_7ayw1")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wk8gs"]
+atlas = ExtResource("1_7ayw1")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1dq5x"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b6516")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hciwn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hc0fm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nrpjm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ws7tk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nb626")
+}],
+"loop": false,
+"name": &"close",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_equ0t")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hdndt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7fcye")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jkkdf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dxit3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lcm5c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wk8gs")
+}],
+"loop": false,
+"name": &"open",
+"speed": 6.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rh34t"]
+size = Vector2(36, 57)
+
+[node name="CharacterBody2D" type="CharacterBody2D"]
+rotation = 1.5708
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("1_hc0fm")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_1dq5x")
+animation = &"close"
+autoplay = "default"
+speed_scale = 5.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -1.5)
+shape = SubResource("RectangleShape2D_rh34t")
+
+[node name="EnemySpawnerComponent" parent="." instance=ExtResource("2_hciwn")]
+ClassToSpawn = ExtResource("3_hc0fm")
+spawning_interval = 1.0
+max_total_spawns = 30
+
+[connection signal="on_spawning_ended" from="EnemySpawnerComponent" to="." method="_on_enemy_spawner_component_on_spawning_ended"]
+[connection signal="on_spawning_started" from="EnemySpawnerComponent" to="." method="_on_enemy_spawner_component_on_spawning_started"]

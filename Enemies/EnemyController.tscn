@@ -66,6 +66,7 @@ script = ExtResource("1_ugcs5")
 shape = SubResource("RectangleShape2D_ugcs5")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+z_index = 1
 rotation = 1.5708
 sprite_frames = SubResource("SpriteFrames_208tp")
 autoplay = "default"
