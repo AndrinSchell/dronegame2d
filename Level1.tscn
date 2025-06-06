@@ -22,3 +22,4 @@ offset_bottom = 1000.0
 [node name="EnemySpawner" parent="." instance=ExtResource("2_cove1")]
 ClassToSpawn = ExtResource("2_mc20k")
 spawning_interval = 2.0
+max_total_spawns = 1
