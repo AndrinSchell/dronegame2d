@@ -12,6 +12,8 @@ const MaxFollowOffsetRange = 400.0
 var OffsetVector = Vector2.ZERO
 var OffsetVecIt = 0
 
+@onready var health_component : HealthComponent = $HealthComponent
+
 func _physics_process(delta: float) -> void:
 	OffsetVecIt += 1
 	var distanceToPlayer = position.distance_to(GameManager.Player.position)
@@ -31,3 +33,13 @@ func _physics_process(delta: float) -> void:
 		
 	velocity = velocity.lerp(input_vector * SPEED, CurrentAcceleration)
 	move_and_slide()
+
+
+func _on_health_component_on_health_depleted() -> void:
+	print("should suicide")
+	queue_free()
+
+func onDamageAreaEntered(body: Node2D) -> void:
+	print("overlap")
+	if body.is_in_group("Player"):
+		health_component._setHealth(0.0)

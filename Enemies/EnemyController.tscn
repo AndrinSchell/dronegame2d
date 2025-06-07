@@ -1,10 +1,16 @@
-[gd_scene load_steps=11 format=3 uid="uid://tinyxkhyp4vh"]
+[gd_scene load_steps=15 format=3 uid="uid://tinyxkhyp4vh"]
 
 [ext_resource type="Script" uid="uid://g0gusbeuan1c" path="res://Enemies/EnemyController.gd" id="1_ugcs5"]
 [ext_resource type="Texture2D" uid="uid://c4uvn6rw2w5dq" path="res://Spritesheets/Enemies/drone2e/drone2e-Sheet.png" id="1_vkskr"]
+[ext_resource type="PackedScene" uid="uid://coj8068sspe2v" path="res://System/health_component.tscn" id="2_apgg0"]
+[ext_resource type="PackedScene" uid="uid://ckxdsibmp45ls" path="res://System/hurtbox_component.tscn" id="3_obm65"]
+[ext_resource type="PackedScene" uid="uid://co8uqfbh1jxxv" path="res://System/damage_component.tscn" id="5_obm65"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ugcs5"]
-size = Vector2(18, 18)
+size = Vector2(12, 14)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3km4l"]
+size = Vector2(16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_gpejw"]
 atlas = ExtResource("1_vkskr")
@@ -62,8 +68,23 @@ collision_mask = 3
 motion_mode = 1
 script = ExtResource("1_ugcs5")
 
+[node name="HealthComponent" parent="." instance=ExtResource("2_apgg0")]
+position = Vector2(-1, 0)
+max_health = 10.0
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-1, 0)
 shape = SubResource("RectangleShape2D_ugcs5")
+
+[node name="Area2D" parent="." node_paths=PackedStringArray("health_component") groups=["Enemy"] instance=ExtResource("3_obm65")]
+position = Vector2(-1, 0)
+collision_layer = 4
+collision_mask = 2
+health_component = NodePath("../HealthComponent")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" groups=["Enemy"]]
+shape = SubResource("RectangleShape2D_3km4l")
+debug_color = Color(1, 0, 0, 0.419608)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 z_index = 1
@@ -72,3 +93,9 @@ sprite_frames = SubResource("SpriteFrames_208tp")
 autoplay = "default"
 frame_progress = 0.1764
 speed_scale = 5.0
+
+[node name="DamageComponent" parent="." instance=ExtResource("5_obm65")]
+damage_amount = 50.0
+
+[connection signal="on_health_depleted" from="HealthComponent" to="." method="_on_health_component_on_health_depleted"]
+[connection signal="onDamageAreaEntered" from="Area2D" to="." method="onDamageAreaEntered"]

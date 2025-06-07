@@ -2,10 +2,10 @@
 
 [ext_resource type="Script" uid="uid://bwmpiscucyobc" path="res://Player/Scripts/PlayerController.gd" id="1_ihrqt"]
 [ext_resource type="Texture2D" uid="uid://bb32sl7yvwere" path="res://Spritesheets/Player/drone1-Sheet.png" id="1_y8fci"]
-[ext_resource type="PackedScene" uid="uid://ckxdsibmp45ls" path="res://System/Scripts/hurtbox_component.tscn" id="2_b3kip"]
+[ext_resource type="PackedScene" uid="uid://ckxdsibmp45ls" path="res://System/hurtbox_component.tscn" id="2_b3kip"]
 [ext_resource type="Script" uid="uid://ckt2aq5dq2nr" path="res://Player/animated_sprite_2d.gd" id="3_rded7"]
 [ext_resource type="Texture2D" uid="uid://8l1vm3xppiux" path="res://Spritesheets/Player/drone1-turret.png" id="4_h43k5"]
-[ext_resource type="PackedScene" uid="uid://coj8068sspe2v" path="res://System/Scripts/health_component.tscn" id="5_rldes"]
+[ext_resource type="PackedScene" uid="uid://coj8068sspe2v" path="res://System/health_component.tscn" id="5_rldes"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_y8fci"]
 radius = 7.0
@@ -57,7 +57,7 @@ animations = [{
 "speed": 6.0
 }]
 
-[node name="CharacterBody2D" type="CharacterBody2D"]
+[node name="CharacterBody2D" type="CharacterBody2D" groups=["Player"]]
 z_index = 1
 collision_mask = 5
 motion_mode = 1
@@ -67,11 +67,13 @@ script = ExtResource("1_ihrqt")
 shape = SubResource("CircleShape2D_y8fci")
 
 [node name="Area2D" parent="." instance=ExtResource("2_b3kip")]
-collision_mask = 5
+collision_layer = 2
+collision_mask = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
 rotation = 1.5708
 shape = SubResource("CapsuleShape2D_yjw77")
+debug_color = Color(1, 0, 0, 0.419608)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 rotation = 1.5708
@@ -90,6 +92,6 @@ offset = Vector2(0, -2)
 
 [node name="HealthComponent" parent="." instance=ExtResource("5_rldes")]
 
-[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="onDamageAreaEntered" from="Area2D" to="." method="_on_area_2d_on_damage_area_entered"]
 [connection signal="on_health_changed" from="HealthComponent" to="." method="_on_health_component_on_health_changed"]
 [connection signal="on_health_depleted" from="HealthComponent" to="." method="_on_health_component_on_health_depleted"]

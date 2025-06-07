@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://cs0i0a2hifbwd" path="res://Spritesheets/Enemies/spawnership/spawnership-Sheet.png" id="1_7ayw1"]
 [ext_resource type="Script" uid="uid://cg6tjch0t42fq" path="res://Enemies/enemy_spawner_ship.gd" id="1_hc0fm"]
-[ext_resource type="PackedScene" uid="uid://4f665v5ew3kn" path="res://System/Scripts/enemy_spawner_component.tscn" id="2_hciwn"]
+[ext_resource type="PackedScene" uid="uid://4f665v5ew3kn" path="res://System/enemy_spawner_component.tscn" id="2_hciwn"]
 [ext_resource type="PackedScene" uid="uid://tinyxkhyp4vh" path="res://Enemies/EnemyController.tscn" id="3_hc0fm"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_b6516"]
@@ -136,7 +136,7 @@ shape = SubResource("RectangleShape2D_rh34t")
 [node name="EnemySpawnerComponent" parent="." instance=ExtResource("2_hciwn")]
 ClassToSpawn = ExtResource("3_hc0fm")
 spawning_interval = 1.0
-max_total_spawns = 30
+max_total_spawns = 0
 
 [connection signal="on_spawning_ended" from="EnemySpawnerComponent" to="." method="_on_enemy_spawner_component_on_spawning_ended"]
 [connection signal="on_spawning_started" from="EnemySpawnerComponent" to="." method="_on_enemy_spawner_component_on_spawning_started"]

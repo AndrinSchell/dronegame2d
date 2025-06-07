@@ -33,25 +33,17 @@ func _physics_process(delta: float) -> void:
 		velocity = velocity.lerp(input_vector * SPEED, ACCELERATION)
 	move_and_slide()
 
-
-
-
-
-
-
-
 func _on_health_component_on_health_depleted() -> void:
 	print("DEATH")
 	get_tree().reload_current_scene()
 
-
 func _on_health_component_on_health_changed() -> void:
 	print(health_component.current_health)
 
-
-func _on_area_2d_body_entered(body: Node2D) -> void:
-	if not body.get_groups().has("Enemy"):
-		print("overlap but not enemy")
+func _on_area_2d_on_damage_area_entered(body: Node2D) -> void:
+	var body_damage_component : DamageComponent = body.get_node_or_null("DamageComponent")
+	if body_damage_component == null:
+		print("womp womp")
 		return
-	health_component._updateHealth(-10.0)
-	return
+	health_component._updateHealth(-body_damage_component.damage_amount)
+	
