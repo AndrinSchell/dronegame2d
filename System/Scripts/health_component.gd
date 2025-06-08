@@ -14,14 +14,14 @@ func _ready() -> void:
 	current_health = max_health
 
 # add / substract health by providing a positive or negative health amount
-func _updateHealth(amount: float):
+func update_Health(amount: float):
 	current_health = clamp(current_health + amount, 0.0, max_health) 
 	emit_signal("on_health_changed")
 	if current_health <= 0.0 and not invincible:
 		emit_signal("on_health_depleted")
 
 # Note: the value will be clamped to max health
-func _setHealth(amount: float):
+func set_Health(amount: float):
 	current_health = clamp(amount, 0.0, max_health) 
 	emit_signal("on_health_changed")
 	if current_health <= 0.0 and not invincible:

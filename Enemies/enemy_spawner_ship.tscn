@@ -135,8 +135,8 @@ shape = SubResource("RectangleShape2D_rh34t")
 
 [node name="EnemySpawnerComponent" parent="." instance=ExtResource("2_hciwn")]
 ClassToSpawn = ExtResource("3_hc0fm")
-spawning_interval = 1.0
-max_total_spawns = 0
+spawning_amount_per_interval = 3
+max_total_spawns = 21
 
 [connection signal="on_spawning_ended" from="EnemySpawnerComponent" to="." method="_on_enemy_spawner_component_on_spawning_ended"]
 [connection signal="on_spawning_started" from="EnemySpawnerComponent" to="." method="_on_enemy_spawner_component_on_spawning_started"]

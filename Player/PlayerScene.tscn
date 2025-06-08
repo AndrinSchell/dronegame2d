@@ -66,7 +66,7 @@ script = ExtResource("1_ihrqt")
 [node name="Collision" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_y8fci")
 
-[node name="Area2D" parent="." instance=ExtResource("2_b3kip")]
+[node name="Area2D" parent="." groups=["Player"] instance=ExtResource("2_b3kip")]
 collision_layer = 2
 collision_mask = 4
 

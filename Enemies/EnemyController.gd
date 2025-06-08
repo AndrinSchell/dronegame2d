@@ -13,6 +13,7 @@ var OffsetVector = Vector2.ZERO
 var OffsetVecIt = 0
 
 @onready var health_component : HealthComponent = $HealthComponent
+@onready var animated_sprite : AnimatedSprite2D = $AnimatedSprite2D
 
 func _physics_process(delta: float) -> void:
 	OffsetVecIt += 1
@@ -36,10 +37,11 @@ func _physics_process(delta: float) -> void:
 
 
 func _on_health_component_on_health_depleted() -> void:
-	print("should suicide")
+	# TODO some sort of explosion
+	animated_sprite.hide()
+	await  get_tree().create_timer(.5).timeout
 	queue_free()
 
 func onDamageAreaEntered(body: Node2D) -> void:
-	print("overlap")
 	if body.is_in_group("Player"):
-		health_component._setHealth(0.0)
+		health_component.set_Health(0.0)
