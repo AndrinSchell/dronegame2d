@@ -16,6 +16,11 @@ var OffsetVecIt = 0
 @onready var animated_sprite : AnimatedSprite2D = $AnimatedSprite2D
 
 func _physics_process(delta: float) -> void:
+	if health_component.isDead:
+		velocity = Vector2.ZERO
+		move_and_slide()
+		return
+
 	OffsetVecIt += 1
 	var distanceToPlayer = position.distance_to(GameManager.Player.position)
 	
@@ -35,7 +40,6 @@ func _physics_process(delta: float) -> void:
 	velocity = velocity.lerp(input_vector * SPEED, CurrentAcceleration)
 	move_and_slide()
 
-
 func _on_health_component_on_health_depleted() -> void:
 	# TODO some sort of explosion
 	animated_sprite.hide()
@@ -43,5 +47,8 @@ func _on_health_component_on_health_depleted() -> void:
 	queue_free()
 
 func onDamageAreaEntered(body: Node2D) -> void:
+	print("collision in enemy")
+	if health_component.isDead:
+		return
 	if body.is_in_group("Player"):
 		health_component.set_Health(0.0)

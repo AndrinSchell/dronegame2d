@@ -44,6 +44,7 @@ func _on_health_component_on_health_changed() -> void:
 func _on_area_2d_on_damage_area_entered(body: Node2D) -> void:
 	var body_damage_component : DamageComponent = body.get_node_or_null("DamageComponent")
 	if body_damage_component == null:
+		
 		return
 	health_component.update_Health(-body_damage_component.damage_amount)
 	
