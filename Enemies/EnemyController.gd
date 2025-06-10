@@ -43,12 +43,10 @@ func _physics_process(delta: float) -> void:
 func _on_health_component_on_health_depleted() -> void:
 	# TODO some sort of explosion
 	animated_sprite.hide()
-	await  get_tree().create_timer(.5).timeout
+	await  get_tree().create_timer(1).timeout
 	queue_free()
 
 func onDamageAreaEntered(body: Node2D) -> void:
-	print("collision in enemy")
 	if health_component.isDead:
 		return
-	if body.is_in_group("Player"):
-		health_component.set_Health(0.0)
+	if body.is_in_group("Player"):		health_component.set_Health(0.0)
