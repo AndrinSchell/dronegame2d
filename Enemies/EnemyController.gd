@@ -54,5 +54,9 @@ func _on_hit_box_component_on_hitbox_entered(area: Area2D) -> void:
 
 
 func _on_hurtbox_component_on_damage_area_entered(area: Area2D, damage: float) -> void:
-	if area.is_in_group("Player"):
-		health_component.update_Health(damage)
+	if area.is_in_group("PlayerBullet"):
+		health_component.update_Health(-damage)
+
+
+func _on_health_component_on_health_changed() -> void:
+	print("EnemyHealth: " + str(health_component.current_health))

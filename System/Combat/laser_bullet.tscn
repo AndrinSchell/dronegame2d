@@ -1,0 +1,25 @@
+[gd_scene load_steps=5 format=3 uid="uid://bhe7hhbx4kv3k"]
+
+[ext_resource type="PackedScene" uid="uid://ckepvmqo1y0kh" path="res://System/hitbox_component.tscn" id="1_r0o7a"]
+[ext_resource type="Script" uid="uid://cyakrre3siyve" path="res://System/Combat/laser_bullet.gd" id="1_uhuhc"]
+[ext_resource type="Texture2D" uid="uid://b33aa56fj6fh4" path="res://Spritesheets/Combat/LaserBlue.png" id="2_uhuhc"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_hplxm"]
+radius = 1.0
+height = 2.0
+
+[node name="CharacterBody2D" type="CharacterBody2D"]
+motion_mode = 1
+script = ExtResource("1_uhuhc")
+
+[node name="HitBoxComponent" parent="." instance=ExtResource("1_r0o7a")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBoxComponent"]
+shape = SubResource("CapsuleShape2D_hplxm")
+debug_color = Color(0.996078, 0, 0, 0.419608)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+rotation = 1.5708
+texture = ExtResource("2_uhuhc")
+
+[connection signal="onHitboxEntered" from="HitBoxComponent" to="." method="_on_hit_box_component_on_hitbox_entered"]

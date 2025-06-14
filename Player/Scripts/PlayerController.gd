@@ -7,6 +7,8 @@ const BOOSTSPEED = 800.0
 const ACCELERATION = 0.02
 @export var isAutoFly : bool = true
 
+@export var PrimaryBulletClass: PackedScene
+
 # Combat
 @onready var Turret = $AnimatedSprite2D/Turret
 @onready var health_component = $HealthComponent
@@ -31,26 +33,37 @@ func _physics_process(delta: float) -> void:
 		velocity = velocity.lerp(input_vector * BOOSTSPEED, ACCELERATION)
 	else:
 		velocity = velocity.lerp(input_vector * SPEED, ACCELERATION)
+		
+	if Input.is_action_pressed("Shoot"):
+		shoot()
+			
 	move_and_slide()
 
 func _on_health_component_on_health_depleted() -> void:
 	#print("DEATH")
 	#get_tree().reload_current_scene()
 	health_component.set_Health(100.0)
+	
+func shoot() -> void:
+	if PrimaryBulletClass == null:
+		return
+	var bulletNode : Node2D = GameManager._spawnNode2D(PrimaryBulletClass, Turret.global_position)
+	bulletNode.look_at(get_global_mouse_position())
+	var bulletHitBox : HitBox = bulletNode.get_node_or_null("HitBoxComponent")
+	if bulletHitBox == null:
+		bulletNode.queue_free()
+		return
+	bulletHitBox.set_collision_layer_value(1, false)
+	bulletHitBox.set_collision_layer_value(2, true)
+	bulletHitBox.set_collision_layer_value(3, false)
+	bulletHitBox.set_collision_mask_value(1, true)
+	bulletHitBox.set_collision_mask_value(2, false)
+	bulletHitBox.set_collision_mask_value(3, true)
+	bulletHitBox.add_to_group("PlayerBullet")
 
 func _on_health_component_on_health_changed() -> void:
 	print("PlayerHealth: " + str(health_component.current_health))
 	pass
-	
-
-
-func _on_area_2d_on_damage_area_entered(area: Area2D) -> void:
-	var area_damage_component : DamageComponent = area.get_parent().get_node_or_null("DamageComponent")
-	if area_damage_component == null:
-		return
-	area_damage_component.update_Health(-area_damage_component.damage_amount)
-	
-
 
 func onDamageAreaEntered(area: Area2D, damage: float) -> void:
 	if area.is_in_group("Enemy"):
