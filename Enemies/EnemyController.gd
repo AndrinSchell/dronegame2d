@@ -46,7 +46,13 @@ func _on_health_component_on_health_depleted() -> void:
 	await  get_tree().create_timer(1).timeout
 	queue_free()
 
-func onDamageAreaEntered(body: Node2D) -> void:
+func _on_hit_box_component_on_hitbox_entered(area: Area2D) -> void:
 	if health_component.isDead:
 		return
-	if body.is_in_group("Player"):		health_component.set_Health(0.0)
+	if area.is_in_group("Player"):
+		health_component.set_Health(0.0)
+
+
+func _on_hurtbox_component_on_damage_area_entered(area: Area2D, damage: float) -> void:
+	if area.is_in_group("Player"):
+		health_component.update_Health(damage)

@@ -54,8 +54,8 @@ animations = [{
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_b3kip"]
-radius = 25.0
-height = 50.0
+radius = 3.99999
+height = 22.0
 
 [node name="CharacterBody2D" type="CharacterBody2D" groups=["Player"]]
 z_index = 1
@@ -84,15 +84,15 @@ offset = Vector2(0, -2)
 
 [node name="HealthComponent" parent="." instance=ExtResource("5_rldes")]
 
-[node name="Area2D" parent="." groups=["Player"] instance=ExtResource("2_b3kip")]
+[node name="HurtBoxComponent" parent="." groups=["Player"] instance=ExtResource("2_b3kip")]
 collision_layer = 2
 collision_mask = 4
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" groups=["Player"]]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBoxComponent" groups=["Player"]]
 rotation = 1.5708
 shape = SubResource("CapsuleShape2D_b3kip")
-debug_color = Color(1, 0, 0, 0.419608)
+debug_color = Color(0.161225, 0.643544, 3.85046e-07, 0.419608)
 
 [connection signal="on_health_changed" from="HealthComponent" to="." method="_on_health_component_on_health_changed"]
 [connection signal="on_health_depleted" from="HealthComponent" to="." method="_on_health_component_on_health_depleted"]
-[connection signal="onDamageAreaEntered" from="Area2D" to="." method="_on_area_2d_on_damage_area_entered"]
+[connection signal="onDamageAreaEntered" from="HurtBoxComponent" to="." method="onDamageAreaEntered"]

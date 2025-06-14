@@ -39,12 +39,19 @@ func _on_health_component_on_health_depleted() -> void:
 	health_component.set_Health(100.0)
 
 func _on_health_component_on_health_changed() -> void:
-	#print("PlayerHealth: " + str(health_component.current_health))
+	print("PlayerHealth: " + str(health_component.current_health))
 	pass
-
-func _on_area_2d_on_damage_area_entered(body: Node2D) -> void:
-	var body_damage_component : DamageComponent = body.get_node_or_null("DamageComponent")
-	if body_damage_component == null:
-		return
-	health_component.update_Health(-body_damage_component.damage_amount)
 	
+
+
+func _on_area_2d_on_damage_area_entered(area: Area2D) -> void:
+	var area_damage_component : DamageComponent = area.get_parent().get_node_or_null("DamageComponent")
+	if area_damage_component == null:
+		return
+	area_damage_component.update_Health(-area_damage_component.damage_amount)
+	
+
+
+func onDamageAreaEntered(area: Area2D, damage: float) -> void:
+	if area.is_in_group("Enemy"):
+		health_component.update_Health(-damage)
