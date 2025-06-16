@@ -19,6 +19,7 @@ shape = SubResource("CapsuleShape2D_hplxm")
 debug_color = Color(0.996078, 0, 0, 0.419608)
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
+z_index = 2
 rotation = 1.5708
 texture = ExtResource("2_uhuhc")
 

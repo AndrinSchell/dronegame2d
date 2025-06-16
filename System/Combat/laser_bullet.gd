@@ -2,7 +2,7 @@ extends CharacterBody2D
 
 @onready var sprite : Sprite2D = $Sprite2D
 
-@export var speed : float = 500.0
+@export var speed : float = 600.0
 @export var alifeTime : float = 30
 
 func _ready() -> void:

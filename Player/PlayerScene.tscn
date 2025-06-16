@@ -84,6 +84,9 @@ rotation = -1.5708
 texture = ExtResource("4_h43k5")
 offset = Vector2(0, -2)
 
+[node name="TurretMarker" type="Marker2D" parent="AnimatedSprite2D/Turret"]
+position = Vector2(0, -5)
+
 [node name="HealthComponent" parent="." instance=ExtResource("5_rldes")]
 
 [node name="HurtBoxComponent" parent="." groups=["Player"] instance=ExtResource("2_b3kip")]
