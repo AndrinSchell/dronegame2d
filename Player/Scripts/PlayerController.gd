@@ -1,6 +1,10 @@
 extends CharacterBody2D
 class_name PlayerController
 
+# combat todo:
+# use reload and delay variables
+
+
 # Movement
 const SPEED = 400.0
 const BOOSTSPEED = 800.0
@@ -13,20 +17,25 @@ const ACCELERATION = 0.02
 @onready var Turret = $AnimatedSprite2D/Turret
 @onready var health_component = $HealthComponent
 @onready var turret_marker = $AnimatedSprite2D/Turret/TurretMarker
+@onready var shooting_timer = $AnimatedSprite2D/Turret/ShootingTimer
+@export var shooting_delay_s : float = 0.2
+@export var reload_time_s : float = 2.0
+@export var Ammo : int
+var shots_left : int 
 
 func _ready() -> void:
 	GameManager.Player = self
 	velocity = Vector2.UP
 
 
-var testtime = 0.0
 func _physics_process(delta: float) -> void:
 	
+	# Shooting
 	Turret.rotation = get_angle_to(get_global_mouse_position())
 	if Input.is_action_pressed("Shoot"):
 		shoot()
-		testtime = Time.get_ticks_msec()
-		
+	
+	# Movement	
 	var input_vector = Vector2.ZERO
 	input_vector = Input.get_vector("MoveLeft", "MoveRight", "MoveForward", "MoveBackward")
 	if input_vector.is_zero_approx() and isAutoFly:
@@ -52,8 +61,11 @@ func _on_health_component_on_health_depleted() -> void:
 	health_component.set_Health(100.0)
 	
 func shoot() -> void:
-	if (Time.get_ticks_msec() - testtime < 50):
+	if !shooting_timer.is_stopped():
 		return
+	else:
+		shooting_timer.start()
+	
 	if PrimaryBulletClass == null:
 		return
 	var bulletNode : Node2D = GameManager._spawnNode2D(PrimaryBulletClass, turret_marker.global_position)
