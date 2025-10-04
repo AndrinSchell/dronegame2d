@@ -27,9 +27,7 @@ func _ready() -> void:
 	GameManager.Player = self
 	velocity = Vector2.UP
 
-
 func _physics_process(delta: float) -> void:
-	
 	# Shooting
 	Turret.rotation = get_angle_to(get_global_mouse_position())
 	if Input.is_action_pressed("Shoot"):
@@ -42,17 +40,13 @@ func _physics_process(delta: float) -> void:
 		input_vector = velocity
 	input_vector = input_vector.normalized()
 	
-	
-	
-	look_at(position + velocity)
-	
 	if Input.is_action_pressed("Boost"):
 		velocity = velocity.lerp(input_vector * BOOSTSPEED, ACCELERATION)
 	else:
 		velocity = velocity.lerp(input_vector * SPEED, ACCELERATION)
 		
+	look_at(position + velocity)
 
-			
 	move_and_slide()
 
 func _on_health_component_on_health_depleted() -> void:
@@ -64,7 +58,7 @@ func shoot() -> void:
 	if !shooting_timer.is_stopped():
 		return
 	else:
-		shooting_timer.start()
+		shooting_timer.start(shooting_delay_s)
 	
 	if PrimaryBulletClass == null:
 		return
@@ -74,6 +68,8 @@ func shoot() -> void:
 	if bulletHitBox == null:
 		bulletNode.queue_free()
 		return
+		
+	# TODO cleanup with bitmap (low prio)
 	bulletHitBox.set_collision_layer_value(1, false)
 	bulletHitBox.set_collision_layer_value(2, true)
 	bulletHitBox.set_collision_layer_value(3, false)
