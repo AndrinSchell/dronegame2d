@@ -18,7 +18,7 @@ const ACCELERATION = 0.02
 @onready var health_component = $HealthComponent
 @onready var turret_marker = $AnimatedSprite2D/Turret/TurretMarker
 @onready var shooting_timer = $AnimatedSprite2D/Turret/ShootingTimer
-@export var shooting_delay_s : float = 0.2
+@export var shooting_delay_s : float = 0.15
 @export var reload_time_s : float = 2.0
 @export var Ammo : int
 var shots_left : int 
