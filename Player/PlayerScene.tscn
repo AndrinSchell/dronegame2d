@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3 uid="uid://d2pa7k88i58e0"]
+[gd_scene load_steps=17 format=3 uid="uid://d2pa7k88i58e0"]
 
 [ext_resource type="Script" uid="uid://bwmpiscucyobc" path="res://Player/Scripts/PlayerController.gd" id="1_ihrqt"]
 [ext_resource type="Texture2D" uid="uid://bb32sl7yvwere" path="res://Spritesheets/Player/drone1-Sheet.png" id="1_y8fci"]
@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://ckt2aq5dq2nr" path="res://Player/animated_sprite_2d.gd" id="3_rded7"]
 [ext_resource type="Texture2D" uid="uid://8l1vm3xppiux" path="res://Spritesheets/Player/drone1-turret.png" id="4_h43k5"]
 [ext_resource type="PackedScene" uid="uid://coj8068sspe2v" path="res://System/health_component.tscn" id="5_rldes"]
+[ext_resource type="Script" uid="uid://bcpxqf051t80" path="res://Player/Scripts/PlayerHUD.gd" id="8_ldxud"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_y8fci"]
 radius = 7.0
@@ -102,6 +103,35 @@ rotation = 1.5708
 shape = SubResource("CapsuleShape2D_b3kip")
 debug_color = Color(0.161225, 0.643544, 3.85046e-07, 0.419608)
 
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+script = ExtResource("8_ldxud")
+
+[node name="Control" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="GridContainer" type="GridContainer" parent="CanvasLayer/Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+columns = 3
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="CanvasLayer/Control/GridContainer"]
+layout_mode = 2
+
+[node name="DebugLabel" type="Label" parent="CanvasLayer/Control/GridContainer"]
+layout_mode = 2
+text = "Debug Label"
+
 [connection signal="on_health_changed" from="HealthComponent" to="." method="_on_health_component_on_health_changed"]
+[connection signal="on_health_changed" from="HealthComponent" to="CanvasLayer" method="_on_health_component_on_health_changed"]
 [connection signal="on_health_depleted" from="HealthComponent" to="." method="_on_health_component_on_health_depleted"]
+[connection signal="on_health_depleted" from="HealthComponent" to="CanvasLayer" method="_on_health_component_on_health_depleted"]
 [connection signal="onDamageAreaEntered" from="HurtBoxComponent" to="." method="onDamageAreaEntered"]
