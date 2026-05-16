@@ -9,3 +9,9 @@ func _spawnNode2D(scene : PackedScene, position : Vector2) -> Node2D:
 	add_sibling(instance)
 	return instance
 	
+
+func disable_all_collision_shapes(node: Node):
+	for shape in node.find_children("*", "CollisionShape2D"):
+		shape.set_deferred("disabled", true)
+	for shape in node.find_children("*", "CollisionPolygon2D"):
+		shape.set_deferred("disabled", true)
