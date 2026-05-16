@@ -9,6 +9,7 @@ class_name PlayerController
 const SPEED = 400.0
 const BOOSTSPEED = 800.0
 const ACCELERATION = 0.02
+var input_vector = Vector2.ZERO
 @export var isAutoFly : bool = true
 
 @export var PrimaryBulletClass: PackedScene
@@ -34,7 +35,6 @@ func _physics_process(delta: float) -> void:
 		shoot()
 	
 	# Movement	
-	var input_vector = Vector2.ZERO
 	input_vector = Input.get_vector("MoveLeft", "MoveRight", "MoveForward", "MoveBackward")
 	if input_vector.is_zero_approx() and isAutoFly:
 		input_vector = velocity
