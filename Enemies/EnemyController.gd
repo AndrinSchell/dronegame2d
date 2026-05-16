@@ -42,7 +42,9 @@ func _physics_process(delta: float) -> void:
 
 func _on_health_component_on_health_depleted() -> void:
 	# TODO some sort of explosion
+	GameManager.disable_all_collision_shapes(self)
 	animated_sprite.hide()
+	set_physics_process(false)
 	await  get_tree().create_timer(1).timeout
 	queue_free()
 
@@ -60,3 +62,4 @@ func _on_hurtbox_component_on_damage_area_entered(area: Area2D, damage: float) -
 
 func _on_health_component_on_health_changed() -> void:
 	pass
+	
