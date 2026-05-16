@@ -19,7 +19,13 @@ custom_minimum_size = Vector2(100, 1000)
 offset_right = 4759.0
 offset_bottom = 1000.0
 
-[node name="CharacterBody2D" parent="." instance=ExtResource("2_mc20k")]
+[node name="Spawner" parent="." instance=ExtResource("2_mc20k")]
 position = Vector2(173, 0)
 rotation = 0.0
 motion_mode = 1
+
+[node name="EnemySpawnerComponent" parent="Spawner" index="2"]
+spawning_amount_per_interval = 1
+max_total_spawns = 50
+
+[editable path="Spawner"]
