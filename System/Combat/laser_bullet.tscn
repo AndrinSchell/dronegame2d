@@ -13,6 +13,7 @@ motion_mode = 1
 script = ExtResource("1_uhuhc")
 
 [node name="HitBoxComponent" parent="." instance=ExtResource("1_r0o7a")]
+damage_amount = 20.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitBoxComponent"]
 shape = SubResource("CapsuleShape2D_hplxm")
