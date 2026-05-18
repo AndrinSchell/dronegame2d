@@ -60,7 +60,6 @@ func getTargetPosition() -> Vector2:
 		return global_position + global_position.direction_to(shooting_offset.global_position) * 10
 	
 	var corrected_inaccuracy_amt = clamp(distance_to_player - full_accuracy_range ,0.0,inaccuracy_amount)
-	print(corrected_inaccuracy_amt)
 	var OffsetVector = Vector2(randf_range(-(corrected_inaccuracy_amt / 2),corrected_inaccuracy_amt / 2),
 	randf_range(-(corrected_inaccuracy_amt / 2), corrected_inaccuracy_amt / 2))
 	

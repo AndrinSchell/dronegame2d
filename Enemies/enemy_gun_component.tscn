@@ -29,7 +29,7 @@ animations = [{
 "texture": SubResource("AtlasTexture_2ywbk")
 }],
 "loop": true,
-"name": &"default",
+"name": &"shoot",
 "speed": 12.0
 }]
 
@@ -39,7 +39,8 @@ PrimaryBulletClass = ExtResource("2_nr8d3")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_e4ylv")
-frame_progress = 0.354678
+animation = &"shoot"
+frame_progress = 0.237997
 
 [node name="ShootingOffset" type="Marker2D" parent="."]
 position = Vector2(6, 0)

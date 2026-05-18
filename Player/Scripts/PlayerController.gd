@@ -10,7 +10,7 @@ const SPEED = 400.0
 const BOOSTSPEED = 800.0
 const ACCELERATION = 0.02
 const DECELERATION = .0005
-const DECELERATION_BOOST = .02
+const DECELERATION_BOOST = .002
 
 var input_vector = Vector2.ZERO
 @export var isAutoFly : bool = true
@@ -18,7 +18,7 @@ var input_vector = Vector2.ZERO
 @export var PrimaryBulletClass: PackedScene
 
 # Combat
-@onready var Turret = $AnimatedSprite2D/Turret
+@onready var sprite = $AnimatedSprite2D/Turret
 @onready var health_component = $HealthComponent
 @onready var turret_marker = $AnimatedSprite2D/Turret/TurretMarker
 @onready var shooting_timer = $AnimatedSprite2D/Turret/ShootingTimer
@@ -27,13 +27,14 @@ var input_vector = Vector2.ZERO
 @export var Ammo : int
 var shots_left : int 
 
+
 func _ready() -> void:
 	GameManager.Player = self
 	velocity = Vector2.UP
 
 func _physics_process(delta: float) -> void:
 	# Shooting
-	Turret.rotation = get_angle_to(get_global_mouse_position())
+	sprite.rotation = get_angle_to(get_global_mouse_position())
 	if Input.is_action_pressed("Shoot"):
 		shoot()
 	

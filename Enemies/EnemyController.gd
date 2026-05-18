@@ -1,11 +1,10 @@
 extends CharacterBody2D
 
-const SPEED = 350.0
-const MAXACCELERATION = 0.04
-const MINACCELERATION = 0.01
+const SPEED = 400
+const MAXACCELERATION = 0.05
+const MINACCELERATION = 0.02
 var CurrentAcceleration = 0.00
-
-const FullAccelerationDistance = 50.5
+const FullAccelerationDistance = 150
 
 var FollowOffsetRange = 20.0
 const MaxFollowOffsetRange = 400.0
@@ -35,8 +34,7 @@ func _physics_process(delta: float) -> void:
 	input_vector = position.direction_to(GameManager.Player.position + OffsetVector)
 	input_vector = input_vector.normalized()
 	
-	CurrentAcceleration = clamp(MAXACCELERATION / (distanceToPlayer / 100) , MINACCELERATION, MAXACCELERATION)
-	
+	CurrentAcceleration = clamp((distanceToPlayer / FullAccelerationDistance) * MAXACCELERATION, MINACCELERATION, MAXACCELERATION)
 	look_at(position + velocity)
 		
 	velocity = velocity.lerp(input_vector * SPEED, CurrentAcceleration)

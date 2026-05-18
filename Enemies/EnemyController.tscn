@@ -76,9 +76,9 @@ script = ExtResource("1_ugcs5")
 z_index = 2
 position = Vector2(-1.695, 0.2)
 scale = Vector2(0.6, 0.6)
-target_type = 1
+target_type = 2
 inaccuracy_amount = 200.0
-full_accuracy_range = 200.0
+full_accuracy_range = 150.0
 shooting_range = 500.0
 
 [node name="HealthComponent" parent="." instance=ExtResource("2_apgg0")]
