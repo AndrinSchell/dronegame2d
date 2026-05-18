@@ -1,10 +1,18 @@
-[gd_scene load_steps=4 format=3 uid="uid://dfgk6rl7h47y8"]
+[gd_scene load_steps=5 format=3 uid="uid://dfgk6rl7h47y8"]
 
+[ext_resource type="PackedScene" uid="uid://bgwvk4uu385l" path="res://Enemies/enemy_gun_component.tscn" id="1_dwyiq"]
 [ext_resource type="PackedScene" uid="uid://d2pa7k88i58e0" path="res://Player/PlayerScene.tscn" id="1_kyxg0"]
 [ext_resource type="PackedScene" uid="uid://c17eunnepequf" path="res://Enemies/enemy_spawner_ship.tscn" id="2_mc20k"]
 [ext_resource type="Texture2D" uid="uid://72x60uuq701r" path="res://Spritesheets/World/SpaceBG-2.png" id="3_cove1"]
 
 [node name="Node2D" type="Node2D"]
+
+[node name="EnemyGunComponent" parent="." instance=ExtResource("1_dwyiq")]
+position = Vector2(175, 116)
+shooting_delay = 0.1
+inaccuracy_amount = 100.0
+full_accuracy_range = 150.0
+shooting_range = 800.0
 
 [node name="Player" parent="." instance=ExtResource("1_kyxg0")]
 isAutoFly = false
@@ -27,8 +35,7 @@ rotation = 0.0
 motion_mode = 1
 
 [node name="EnemySpawnerComponent" parent="Spawner" index="2"]
-spawning_amount_per_interval = 1
-max_total_spawns = 50
+max_total_spawns = 100
 
 [node name="TextureRect" type="TextureRect" parent="."]
 z_index = -4096

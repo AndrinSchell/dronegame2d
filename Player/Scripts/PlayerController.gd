@@ -95,5 +95,5 @@ func _on_health_component_on_health_changed() -> void:
 	pass
 
 func onDamageAreaEntered(area: Area2D, damage: float) -> void:
-	if area.is_in_group("Enemy"):
+	if area.is_in_group("Enemy") or area.is_in_group("EnemyBullet"):
 		health_component.update_Health(-damage)

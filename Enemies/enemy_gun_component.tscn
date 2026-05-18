@@ -1,0 +1,48 @@
+[gd_scene load_steps=8 format=3 uid="uid://bgwvk4uu385l"]
+
+[ext_resource type="Texture2D" uid="uid://c5v4qj3cwp1pi" path="res://Spritesheets/Enemies/Gun1-sheet.png" id="1_5pswn"]
+[ext_resource type="Script" uid="uid://chq2s771srru7" path="res://Enemies/enemy_gun_component.gd" id="1_lkwnp"]
+[ext_resource type="PackedScene" uid="uid://bhe7hhbx4kv3k" path="res://System/Combat/laser_bullet.tscn" id="2_nr8d3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lkwnp"]
+atlas = ExtResource("1_5pswn")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nr8d3"]
+atlas = ExtResource("1_5pswn")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2ywbk"]
+atlas = ExtResource("1_5pswn")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_e4ylv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lkwnp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nr8d3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2ywbk")
+}],
+"loop": true,
+"name": &"default",
+"speed": 12.0
+}]
+
+[node name="EnemyGunComponent" type="Node2D"]
+script = ExtResource("1_lkwnp")
+PrimaryBulletClass = ExtResource("2_nr8d3")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_e4ylv")
+frame_progress = 0.354678
+
+[node name="ShootingOffset" type="Marker2D" parent="."]
+position = Vector2(6, 0)
+
+[node name="Timer" type="Timer" parent="."]
+one_shot = true
