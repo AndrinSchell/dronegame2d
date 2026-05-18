@@ -30,3 +30,9 @@ func set_Health(amount: float):
 	if current_health <= 0.0 and not invincible:
 		isDead = true
 		emit_signal("on_health_depleted")
+		
+func get_health_percentage(NoDecimal: bool = false) -> float:
+	if NoDecimal:
+		return (current_health / max_health)
+	else:
+		return (current_health / max_health)*100

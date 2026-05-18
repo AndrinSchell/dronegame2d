@@ -12,6 +12,8 @@ const MaxFollowOffsetRange = 400.0
 var OffsetVector = Vector2.ZERO
 var OffsetVecIt = 0
 
+@onready var FullDamageColor : Color = Color.RED #Color(0.51, 0.302, 1.0)
+
 @onready var health_component : HealthComponent = $HealthComponent
 @onready var animated_sprite : AnimatedSprite2D = $AnimatedSprite2D
 
@@ -61,5 +63,10 @@ func _on_hurtbox_component_on_damage_area_entered(area: Area2D, damage: float) -
 
 
 func _on_health_component_on_health_changed() -> void:
-	pass
+	var health_percentage = health_component.get_health_percentage()
+	var damage_percentage = (100.0 - health_percentage) / 100.0  # Invert: 0-1 range
+	
+	var tween = create_tween()
+	tween.tween_property(animated_sprite, "modulate", 
+		Color.WHITE.lerp(FullDamageColor, damage_percentage), 0.1)
 	
