@@ -9,6 +9,9 @@ class_name PlayerController
 const SPEED = 400.0
 const BOOSTSPEED = 800.0
 const ACCELERATION = 0.02
+const DECELERATION = .0005
+const DECELERATION_BOOST = .02
+
 var input_vector = Vector2.ZERO
 @export var isAutoFly : bool = true
 
@@ -40,13 +43,22 @@ func _physics_process(delta: float) -> void:
 		input_vector = velocity
 	input_vector = input_vector.normalized()
 	
+	
+
+	
 	if Input.is_action_pressed("Boost"):
 		velocity = velocity.lerp(input_vector * BOOSTSPEED, ACCELERATION)
 	else:
-		velocity = velocity.lerp(input_vector * SPEED, ACCELERATION)
+		if velocity.length() > SPEED:
+			velocity = velocity.lerp(velocity.limit_length(SPEED), DECELERATION_BOOST)
+		#No Input (vector(0,0) is false)
+		if not input_vector:
+			velocity = velocity.lerp(Vector2.ZERO, DECELERATION)
+		else:
+			velocity = velocity.lerp(input_vector * SPEED, ACCELERATION)
+		
 		
 	look_at(position + velocity)
-
 	move_and_slide()
 
 func _on_health_component_on_health_depleted() -> void:
