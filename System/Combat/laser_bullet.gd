@@ -1,24 +1,35 @@
 extends CharacterBody2D
+@onready var sprite: Sprite2D = $Sprite2D
+@export var speed: float = 600
+@export var alifeTime: float = 10.0
+var isImpacting = false
+var velocity_set = false
 
-@onready var sprite : Sprite2D = $Sprite2D
-
-@export var speed : float = 600.0
-@export var alifeTime : float = 30
+var time_alive: float = 0.0
 
 func _ready() -> void:
-	velocity = transform.y.normalized() * speed
-	await  get_tree().create_timer(alifeTime).timeout
-	impact()
-	
+	#velocity = transform.x.normalized() * speed 
+	pass
+
 func _physics_process(delta: float) -> void:
-	velocity = transform.x.normalized() * speed
+	if not velocity_set:
+		velocity = transform.x.normalized() * speed
+		velocity_set = true
+		
+	time_alive += delta
+	if time_alive >= alifeTime:
+		impact()
 	move_and_slide()
 
 func _on_hit_box_component_on_hitbox_entered(area: Area2D) -> void:
-	# TODO play impact effect
 	impact()
-	
+
 func impact() -> void:
+	if isImpacting:
+		return
+	isImpacting = true
+	GameManager.disable_all_collision_shapes(self)
+	set_physics_process(false)
 	sprite.hide()
-	await  get_tree().create_timer(.2).timeout
+	await get_tree().create_timer(0.2).timeout
 	queue_free()
