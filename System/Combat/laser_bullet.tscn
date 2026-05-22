@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://ckepvmqo1y0kh" path="res://System/hitbox_component.tscn" id="1_r0o7a"]
 [ext_resource type="Script" uid="uid://cyakrre3siyve" path="res://System/Combat/laser_bullet.gd" id="1_uhuhc"]
-[ext_resource type="Texture2D" uid="uid://uqieaba08wd4" path="res://Spritesheets/Combat/BulletBlue.png" id="3_uhuhc"]
+[ext_resource type="Texture2D" uid="uid://byd1bxivo6twi" path="res://Spritesheets/Combat/BulletGray.png" id="3_uhuhc"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_hplxm"]
 radius = 1.0
@@ -20,9 +20,11 @@ shape = SubResource("CapsuleShape2D_hplxm")
 debug_color = Color(0.996078, 0, 0, 0.419608)
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(0.438566, 0.764233, 1.92523e-06, 1)
 z_index = 2
+position = Vector2(-1, 2.27374e-13)
 rotation = 1.5708
-scale = Vector2(0.25, 0.25)
+scale = Vector2(0.305238, 0.311514)
 texture = ExtResource("3_uhuhc")
 
 [connection signal="onHitboxEntered" from="HitBoxComponent" to="." method="_on_hit_box_component_on_hitbox_entered"]

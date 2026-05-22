@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BulletConfig" load_steps=2 format=3 uid="uid://dvi6noq20xmqa"]
+
+[ext_resource type="Script" uid="uid://df8jmyamg4dvl" path="res://System/Combat/BulletConfig.gd" id="1_bm4xq"]
+
+[resource]
+script = ExtResource("1_bm4xq")
+Speed = 600.0
+lifetime = 7.0
+damage = 10.0
+color = Color(0.926299, 2.5028e-06, 1.54018e-06, 1)
+metadata/_custom_type_script = "uid://df8jmyamg4dvl"

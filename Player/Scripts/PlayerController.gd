@@ -16,6 +16,7 @@ var input_vector = Vector2.ZERO
 @export var isAutoFly : bool = true
 
 @export var PrimaryBulletClass: PackedScene
+@export var bullet_conf : BulletConfig
 
 # Combat
 @onready var sprite = $AnimatedSprite2D/Turret
@@ -27,10 +28,12 @@ var input_vector = Vector2.ZERO
 @export var Ammo : int
 var shots_left : int 
 
+@onready var rambox = $HitBoxComponent
 
 func _ready() -> void:
 	GameManager.Player = self
 	velocity = Vector2.UP
+	rambox.add_to_group("PlayerBullet")
 
 func _physics_process(delta: float) -> void:
 	# Shooting
@@ -44,11 +47,8 @@ func _physics_process(delta: float) -> void:
 		input_vector = velocity
 	input_vector = input_vector.normalized()
 	
-	
-
-	
 	if Input.is_action_pressed("Boost"):
-		velocity = velocity.lerp(input_vector * BOOSTSPEED, ACCELERATION)
+		velocity = velocity.lerp(Vector2(velocity.normalized() + input_vector).normalized()  * BOOSTSPEED, ACCELERATION)
 	else:
 		if velocity.length() > SPEED:
 			velocity = velocity.lerp(velocity.limit_length(SPEED), DECELERATION_BOOST)
@@ -56,7 +56,7 @@ func _physics_process(delta: float) -> void:
 		if not input_vector:
 			velocity = velocity.lerp(Vector2.ZERO, DECELERATION)
 		else:
-			velocity = velocity.lerp(input_vector * SPEED, ACCELERATION)
+			velocity = velocity.lerp(Vector2(velocity.normalized() + input_vector * 7).normalized() * SPEED, ACCELERATION)
 		
 		
 	look_at(position + velocity)
@@ -75,14 +75,14 @@ func shoot() -> void:
 	
 	if PrimaryBulletClass == null:
 		return
-	var bulletNode : Node2D = GameManager._spawnNode2D(PrimaryBulletClass, turret_marker.global_position)
+	var bulletNode : Node2D = GameManager.spawnBullet(PrimaryBulletClass, turret_marker.global_position,bullet_conf)
 	bulletNode.look_at(get_global_mouse_position())
 	var bulletHitBox : HitBox = bulletNode.get_node_or_null("HitBoxComponent")
 	if bulletHitBox == null:
 		bulletNode.queue_free()
 		return
 		
-	# TODO cleanup with bitmap (low prio)
+	# TODO cleanup with bitmap (low prio)dd
 	bulletHitBox.set_collision_layer_value(1, false)
 	bulletHitBox.set_collision_layer_value(2, true)
 	bulletHitBox.set_collision_layer_value(3, false)
@@ -96,5 +96,7 @@ func _on_health_component_on_health_changed() -> void:
 	pass
 
 func onDamageAreaEntered(area: Area2D, damage: float) -> void:
-	if area.is_in_group("Enemy") or area.is_in_group("EnemyBullet"):
+	if area.is_in_group("EnemyBullet"):
 		health_component.update_Health(-damage)
+	#if area.is_in_group("Enemy") or area.is_in_group("EnemyBullet"):
+	#	health_component.update_Health(-damage)

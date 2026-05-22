@@ -1,9 +1,10 @@
-[gd_scene load_steps=17 format=3 uid="uid://tinyxkhyp4vh"]
+[gd_scene load_steps=18 format=3 uid="uid://tinyxkhyp4vh"]
 
 [ext_resource type="Script" uid="uid://g0gusbeuan1c" path="res://Enemies/EnemyController.gd" id="1_ugcs5"]
 [ext_resource type="Texture2D" uid="uid://c4uvn6rw2w5dq" path="res://Spritesheets/Enemies/drone2e/drone2e-Sheet.png" id="1_vkskr"]
 [ext_resource type="PackedScene" uid="uid://bgwvk4uu385l" path="res://Enemies/enemy_gun_component.tscn" id="2_3km4l"]
 [ext_resource type="PackedScene" uid="uid://coj8068sspe2v" path="res://System/health_component.tscn" id="2_apgg0"]
+[ext_resource type="Resource" uid="uid://dvi6noq20xmqa" path="res://Enemies/EnemyLaserBullet.tres" id="3_k3bq8"]
 [ext_resource type="PackedScene" uid="uid://ckxdsibmp45ls" path="res://System/hurtbox_component.tscn" id="3_obm65"]
 [ext_resource type="PackedScene" uid="uid://ckepvmqo1y0kh" path="res://System/hitbox_component.tscn" id="5_3km4l"]
 
@@ -71,15 +72,17 @@ collision_layer = 4
 collision_mask = 3
 motion_mode = 1
 script = ExtResource("1_ugcs5")
+REACTION_FRAME = 2
 
 [node name="EnemyGunComponent" parent="." instance=ExtResource("2_3km4l")]
 z_index = 2
 position = Vector2(-1.695, 0.2)
 scale = Vector2(0.6, 0.6)
-target_type = 2
-inaccuracy_amount = 200.0
-full_accuracy_range = 150.0
-shooting_range = 500.0
+target_type = 1
+inaccuracy_amount = 500.0
+full_accuracy_range = 100.0
+shooting_range = 300.0
+bullet_conf = ExtResource("3_k3bq8")
 
 [node name="HealthComponent" parent="." instance=ExtResource("2_apgg0")]
 position = Vector2(-1, 0)

@@ -15,9 +15,11 @@ enum TargetType {ShootForward,TargetPlayer ,TargetPlayerVelocity}
 @export var full_accuracy_range : float = shooting_range / 2 
 var distance_to_player : float = 0.0
 
-enum ShootingCondition {PlayerVisible, PlayerInRange, PlayerVisibleInRange}
+enum ShootingCondition {PlayerVisible, PlayerInRange, PlayerVisibleInRange, Disabled}
 @export var shooting_condition : ShootingCondition = ShootingCondition.PlayerInRange
 @export var shooting_range: float = 100.0
+
+@export var bullet_conf : BulletConfig
 
 func _ready() -> void:
 	pass
@@ -27,6 +29,7 @@ func _physics_process(delta: float) -> void:
 		distance_to_player = global_position.distance_to(GameManager.Player.global_position)
 		if(distance_to_player <= shooting_range):
 			shoot()
+		
 	if target_type != TargetType.ShootForward:
 		look_at(shootAtVector)
 	pass
@@ -38,7 +41,7 @@ func shoot():
 	else:
 		shooting_timer.start(shooting_delay)
 		
-	var bulletNode : Node2D = GameManager._spawnNode2D(PrimaryBulletClass, shooting_offset.global_position)
+	var bulletNode : Node2D = GameManager.spawnBullet(PrimaryBulletClass, shooting_offset.global_position, bullet_conf)
 	shootAtVector = getTargetPosition()
 	bulletNode.look_at(shootAtVector)
 	var bulletHitBox : HitBox = bulletNode.get_node_or_null("HitBoxComponent")

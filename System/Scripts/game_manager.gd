@@ -9,6 +9,14 @@ func _spawnNode2D(scene : PackedScene, position : Vector2) -> Node2D:
 	add_sibling(instance)
 	return instance
 	
+func spawnBullet(scene: PackedScene, position: Vector2, config: BulletConfig = null) -> Node2D:
+	var bullet = scene.instantiate() as LaserBullet
+	bullet.global_position = position
+	if config:
+		bullet.apply_config(config)
+	add_sibling(bullet)
+	return bullet
+	
 
 func disable_all_collision_shapes(node: Node):
 	for shape in node.find_children("*", "CollisionShape2D"):

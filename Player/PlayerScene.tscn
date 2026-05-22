@@ -1,9 +1,11 @@
-[gd_scene load_steps=17 format=3 uid="uid://d2pa7k88i58e0"]
+[gd_scene load_steps=20 format=3 uid="uid://d2pa7k88i58e0"]
 
 [ext_resource type="Script" uid="uid://bwmpiscucyobc" path="res://Player/Scripts/PlayerController.gd" id="1_ihrqt"]
 [ext_resource type="Texture2D" uid="uid://bb32sl7yvwere" path="res://Spritesheets/Player/drone1-Sheet.png" id="1_y8fci"]
 [ext_resource type="PackedScene" uid="uid://ckxdsibmp45ls" path="res://System/hurtbox_component.tscn" id="2_b3kip"]
+[ext_resource type="PackedScene" uid="uid://ckepvmqo1y0kh" path="res://System/hitbox_component.tscn" id="2_ldxud"]
 [ext_resource type="PackedScene" uid="uid://bhe7hhbx4kv3k" path="res://System/Combat/laser_bullet.tscn" id="2_yjw77"]
+[ext_resource type="Resource" uid="uid://b8w8sn55tplh2" path="res://Player/PlayerBulletConf.tres" id="3_fkt56"]
 [ext_resource type="Script" uid="uid://ckt2aq5dq2nr" path="res://Player/animated_sprite_2d.gd" id="3_rded7"]
 [ext_resource type="Texture2D" uid="uid://8l1vm3xppiux" path="res://Spritesheets/Player/drone1-turret.png" id="4_h43k5"]
 [ext_resource type="PackedScene" uid="uid://coj8068sspe2v" path="res://System/health_component.tscn" id="5_rldes"]
@@ -11,6 +13,9 @@
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_y8fci"]
 radius = 7.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fkt56"]
+size = Vector2(10, 8)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ihrqt"]
 atlas = ExtResource("1_y8fci")
@@ -66,9 +71,20 @@ collision_mask = 5
 motion_mode = 1
 script = ExtResource("1_ihrqt")
 PrimaryBulletClass = ExtResource("2_yjw77")
+bullet_conf = ExtResource("3_fkt56")
 
 [node name="Collision" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_y8fci")
+
+[node name="HitBoxComponent" parent="." instance=ExtResource("2_ldxud")]
+collision_layer = 2
+collision_mask = 5
+damage_amount = 500.0
+OneHurtOnly = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBoxComponent"]
+position = Vector2(9, 0)
+shape = SubResource("RectangleShape2D_fkt56")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 rotation = 1.5708
