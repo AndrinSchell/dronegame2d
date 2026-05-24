@@ -15,7 +15,7 @@
 radius = 7.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fkt56"]
-size = Vector2(10, 8)
+size = Vector2(13, 12)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ihrqt"]
 atlas = ExtResource("1_y8fci")
@@ -83,7 +83,7 @@ damage_amount = 500.0
 OneHurtOnly = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitBoxComponent"]
-position = Vector2(9, 0)
+position = Vector2(10.5, 0)
 shape = SubResource("RectangleShape2D_fkt56")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]

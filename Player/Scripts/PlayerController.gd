@@ -56,7 +56,7 @@ func _physics_process(delta: float) -> void:
 		if not input_vector:
 			velocity = velocity.lerp(Vector2.ZERO, DECELERATION)
 		else:
-			velocity = velocity.lerp(Vector2(velocity.normalized() + input_vector * 7).normalized() * SPEED, ACCELERATION)
+			velocity = velocity.lerp(Vector2(velocity.normalized() + input_vector * 6).normalized() * SPEED, ACCELERATION)
 		
 		
 	look_at(position + velocity)

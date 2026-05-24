@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3 uid="uid://tinyxkhyp4vh"]
+[gd_scene load_steps=24 format=3 uid="uid://tinyxkhyp4vh"]
 
 [ext_resource type="Script" uid="uid://g0gusbeuan1c" path="res://Enemies/EnemyController.gd" id="1_ugcs5"]
 [ext_resource type="Texture2D" uid="uid://c4uvn6rw2w5dq" path="res://Spritesheets/Enemies/drone2e/drone2e-Sheet.png" id="1_vkskr"]
@@ -7,6 +7,7 @@
 [ext_resource type="Resource" uid="uid://dvi6noq20xmqa" path="res://Enemies/EnemyLaserBullet.tres" id="3_k3bq8"]
 [ext_resource type="PackedScene" uid="uid://ckxdsibmp45ls" path="res://System/hurtbox_component.tscn" id="3_obm65"]
 [ext_resource type="PackedScene" uid="uid://ckepvmqo1y0kh" path="res://System/hitbox_component.tscn" id="5_3km4l"]
+[ext_resource type="Texture2D" uid="uid://bvd8cw61xuqwk" path="res://Spritesheets/Enemies/drone2e/droneExplosion.png" id="6_4lkav"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ugcs5"]
 size = Vector2(12, 14)
@@ -35,6 +36,26 @@ region = Rect2(160, 0, 32, 32)
 atlas = ExtResource("1_vkskr")
 region = Rect2(192, 0, 32, 32)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_msf2n"]
+atlas = ExtResource("6_4lkav")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cw4pl"]
+atlas = ExtResource("6_4lkav")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ipk2a"]
+atlas = ExtResource("6_4lkav")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y25nj"]
+atlas = ExtResource("6_4lkav")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8m5g2"]
+atlas = ExtResource("6_4lkav")
+region = Rect2(128, 0, 32, 32)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_208tp"]
 animations = [{
 "frames": [{
@@ -59,6 +80,26 @@ animations = [{
 "loop": true,
 "name": &"default",
 "speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_msf2n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cw4pl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ipk2a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y25nj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8m5g2")
+}],
+"loop": false,
+"name": &"die",
+"speed": 3.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_k3bq8"]
@@ -72,13 +113,16 @@ collision_layer = 4
 collision_mask = 3
 motion_mode = 1
 script = ExtResource("1_ugcs5")
+SPEED = 380
+MAXACCELERATION = 0.1
+FullAccelerationDistance = 150
 REACTION_FRAME = 2
 
 [node name="EnemyGunComponent" parent="." instance=ExtResource("2_3km4l")]
 z_index = 2
 position = Vector2(-1.695, 0.2)
 scale = Vector2(0.6, 0.6)
-target_type = 1
+target_type = 2
 inaccuracy_amount = 500.0
 full_accuracy_range = 100.0
 shooting_range = 300.0
@@ -95,8 +139,10 @@ shape = SubResource("RectangleShape2D_ugcs5")
 z_index = 1
 rotation = 1.5708
 sprite_frames = SubResource("SpriteFrames_208tp")
+animation = &"die"
 autoplay = "default"
-frame_progress = 0.1764
+frame = 4
+frame_progress = 1.0
 speed_scale = 5.0
 
 [node name="HitBoxComponent" parent="." groups=["Enemy"] instance=ExtResource("5_3km4l")]

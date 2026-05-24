@@ -10,7 +10,7 @@
 
 [node name="EnemyGunComponent5" parent="." instance=ExtResource("1_dwyiq")]
 position = Vector2(1306, 23)
-shooting_delay = 0.1
+shooting_delay = 0.001
 target_type = 1
 inaccuracy_amount = 100.0
 full_accuracy_range = 150.0
@@ -19,7 +19,7 @@ bullet_conf = ExtResource("2_dn5ey")
 
 [node name="EnemyGunComponent4" parent="." instance=ExtResource("1_dwyiq")]
 position = Vector2(1346, 89)
-shooting_delay = 0.1
+shooting_delay = 0.001
 target_type = 1
 inaccuracy_amount = 100.0
 full_accuracy_range = 150.0
@@ -28,7 +28,7 @@ bullet_conf = ExtResource("2_dn5ey")
 
 [node name="EnemyGunComponent" parent="." instance=ExtResource("1_dwyiq")]
 position = Vector2(1217, 25)
-shooting_delay = 0.1
+shooting_delay = 0.001
 target_type = 1
 inaccuracy_amount = 100.0
 full_accuracy_range = 150.0
@@ -37,7 +37,7 @@ bullet_conf = ExtResource("2_dn5ey")
 
 [node name="EnemyGunComponent3" parent="." instance=ExtResource("1_dwyiq")]
 position = Vector2(1275, 73)
-shooting_delay = 0.1
+shooting_delay = 0.001
 target_type = 1
 inaccuracy_amount = 100.0
 full_accuracy_range = 150.0
@@ -46,7 +46,7 @@ bullet_conf = ExtResource("2_dn5ey")
 
 [node name="EnemyGunComponent2" parent="." instance=ExtResource("1_dwyiq")]
 position = Vector2(1367, 41)
-shooting_delay = 0.1
+shooting_delay = 0.001
 target_type = 1
 inaccuracy_amount = 100.0
 full_accuracy_range = 150.0

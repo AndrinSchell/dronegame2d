@@ -1,14 +1,14 @@
 extends CharacterBody2D
 
-const SPEED = 400
-const MAXACCELERATION = 0.07
-const MINACCELERATION = 0.02
+@export var SPEED = 400
+@export var  MAXACCELERATION = 0.07
+@export var MINACCELERATION = 0.02
 var CurrentAcceleration = 0.00
-const FullAccelerationDistance = 280
+@export var FullAccelerationDistance = 280
 var input_vector = Vector2.ZERO
 
-var FollowOffsetRange = 20.0
-const MaxFollowOffsetRange = 600
+@export var FollowOffsetRange = 20.0
+@export var MaxFollowOffsetRange = 600
 var OffsetVector = Vector2.ZERO
 var OffsetVecIt = 0
 
@@ -51,23 +51,24 @@ func _physics_process(delta: float) -> void:
 	CurrentAcceleration = clamp((distanceToPlayer / FullAccelerationDistance) * MAXACCELERATION, MINACCELERATION, MAXACCELERATION)
 	look_at(position + velocity)
 		
-	velocity = velocity.lerp((velocity.normalized() * 2 + input_vector).normalized() * SPEED, CurrentAcceleration)
+	velocity = velocity.lerp((velocity.normalized() * 3 + input_vector).normalized() * SPEED, CurrentAcceleration)
 	move_and_slide()
 
 func _on_health_component_on_health_depleted() -> void:
 	# TODO some sort of explosion
 	GameManager.disable_all_collision_shapes(self)
-	animated_sprite.hide()
-	gun_component.shooting_condition = gun_component.ShootingCondition.Disabled
+	animated_sprite.modulate = Color.WHITE
 	gun_component.hide()
+	animated_sprite.play("die")
+	gun_component.shooting_condition = gun_component.ShootingCondition.Disabled
 	set_physics_process(false)
-	await  get_tree().create_timer(1).timeout
+	await  get_tree().create_timer(.3).timeout
 	queue_free()
 
 func _on_hit_box_component_on_hitbox_entered(area: Area2D) -> void:
 	if health_component.isDead:
 		return
-	#if area.is_in_group("Player"):
+	#if area.is_in_group("Player"):w
 	#	health_component.set_Health(0.0)
 
 
@@ -81,6 +82,12 @@ func _on_health_component_on_health_changed() -> void:
 	var damage_percentage = (100.0 - health_percentage) / 100.0  # Invert: 0-1 range
 	
 	var tween = create_tween()
-	tween.tween_property(animated_sprite, "modulate", 
-		Color.WHITE.lerp(FullDamageColor, damage_percentage), 0.1)
+	if health_percentage != 0.0:
+		tween.tween_property(animated_sprite, "modulate", 
+			Color.WHITE.lerp(FullDamageColor, damage_percentage), 0.1)
+	else:
+		tween.kill()
+		
+	
+	
 	
