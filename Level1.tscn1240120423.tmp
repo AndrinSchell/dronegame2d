@@ -1,0 +1,93 @@
+[gd_scene load_steps=7 format=3 uid="uid://dfgk6rl7h47y8"]
+
+[ext_resource type="PackedScene" uid="uid://bgwvk4uu385l" path="res://Enemies/enemy_gun_component.tscn" id="1_dwyiq"]
+[ext_resource type="PackedScene" uid="uid://d2pa7k88i58e0" path="res://Player/PlayerScene.tscn" id="1_kyxg0"]
+[ext_resource type="Resource" uid="uid://dvi6noq20xmqa" path="res://Enemies/EnemyLaserBullet.tres" id="2_dn5ey"]
+[ext_resource type="PackedScene" uid="uid://c17eunnepequf" path="res://Enemies/enemy_spawner_ship.tscn" id="2_mc20k"]
+[ext_resource type="Texture2D" uid="uid://72x60uuq701r" path="res://Spritesheets/World/SpaceBG-2.png" id="3_cove1"]
+[ext_resource type="Script" uid="uid://cmfein3xthc5o" path="res://System/Scripts/TopDownCam.gd" id="4_lmyl5"]
+
+[node name="Node2D" type="Node2D"]
+
+[node name="EnemyGunComponent5" parent="." instance=ExtResource("1_dwyiq")]
+position = Vector2(1306, 23)
+shooting_delay = 0.001
+target_type = 1
+inaccuracy_amount = 100.0
+full_accuracy_range = 150.0
+shooting_range = 800.0
+bullet_conf = ExtResource("2_dn5ey")
+
+[node name="EnemyGunComponent4" parent="." instance=ExtResource("1_dwyiq")]
+position = Vector2(1346, 89)
+shooting_delay = 0.001
+target_type = 1
+inaccuracy_amount = 100.0
+full_accuracy_range = 150.0
+shooting_range = 800.0
+bullet_conf = ExtResource("2_dn5ey")
+
+[node name="EnemyGunComponent" parent="." instance=ExtResource("1_dwyiq")]
+position = Vector2(1217, 25)
+shooting_delay = 0.001
+target_type = 1
+inaccuracy_amount = 100.0
+full_accuracy_range = 150.0
+shooting_range = 800.0
+bullet_conf = ExtResource("2_dn5ey")
+
+[node name="EnemyGunComponent3" parent="." instance=ExtResource("1_dwyiq")]
+position = Vector2(1275, 73)
+shooting_delay = 0.001
+target_type = 1
+inaccuracy_amount = 100.0
+full_accuracy_range = 150.0
+shooting_range = 800.0
+bullet_conf = ExtResource("2_dn5ey")
+
+[node name="EnemyGunComponent2" parent="." instance=ExtResource("1_dwyiq")]
+position = Vector2(1367, 41)
+shooting_delay = 0.001
+target_type = 1
+inaccuracy_amount = 100.0
+full_accuracy_range = 150.0
+shooting_range = 800.0
+bullet_conf = ExtResource("2_dn5ey")
+
+[node name="Player" parent="." instance=ExtResource("1_kyxg0")]
+isAutoFly = false
+
+[node name="Camera2D" type="Camera2D" parent="Player"]
+zoom = Vector2(3, 3)
+process_callback = 0
+position_smoothing_enabled = true
+position_smoothing_speed = 10.0
+script = ExtResource("4_lmyl5")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+custom_minimum_size = Vector2(100, 1000)
+offset_left = 1471.0
+offset_right = 4759.0
+offset_bottom = 1000.0
+
+[node name="Spawner" parent="." instance=ExtResource("2_mc20k")]
+position = Vector2(173, 0)
+rotation = 0.0
+motion_mode = 1
+
+[node name="EnemySpawnerComponent" parent="Spawner" index="2"]
+spawning_interval = 1.0
+spawning_amount_per_interval = 1
+max_total_spawns = 100
+
+[node name="TextureRect" type="TextureRect" parent="."]
+z_index = -4096
+offset_left = -5990.0
+offset_top = -3913.0
+offset_right = 6976.0
+offset_bottom = 4660.0
+mouse_filter = 2
+texture = ExtResource("3_cove1")
+stretch_mode = 1
+
+[editable path="Spawner"]
