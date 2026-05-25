@@ -5,20 +5,22 @@ class_name PlayerController
 # use reload and delay variables
 
 
-# Movement
-const SPEED = 400.0
-const BOOSTSPEED = 800.0
-const ACCELERATION = 0.02
-const DECELERATION = .0005
-const DECELERATION_BOOST = .002
+@export_category("Movement")
+@export var SPEED = 400.0
+@export var BOOSTSPEED = 800.0
+@export var ACCELERATION = 0.02
+@export var DECELERATION = .0005
+@export var DECELERATION_BOOST = .002
 
 var input_vector = Vector2.ZERO
 @export var isAutoFly : bool = true
 
+
+# Combat
+@export_category("Combat")
 @export var PrimaryBulletClass: PackedScene
 @export var bullet_conf : BulletConfig
 
-# Combat
 @onready var sprite = $AnimatedSprite2D/Turret
 @onready var health_component = $HealthComponent
 @onready var turret_marker = $AnimatedSprite2D/Turret/TurretMarker
@@ -27,8 +29,11 @@ var input_vector = Vector2.ZERO
 @export var reload_time_s : float = 2.0
 @export var Ammo : int
 var shots_left : int 
-
 @onready var rambox = $HitBoxComponent
+
+#Energy System
+@export_category("Energy System")
+
 
 func _ready() -> void:
 	GameManager.Player = self

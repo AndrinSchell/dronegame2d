@@ -21,6 +21,5 @@ func changeZoom(amount: float):
 		return
 	current_zoom += amount
 	current_zoom = clampf(current_zoom,MinZoom,MaxZoom)
-	print(current_zoom)
 	zoom.x = current_zoom
 	zoom.y = current_zoom

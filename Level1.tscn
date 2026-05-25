@@ -27,33 +27,6 @@ full_accuracy_range = 150.0
 shooting_range = 800.0
 bullet_conf = ExtResource("2_dn5ey")
 
-[node name="EnemyGunComponent" parent="." instance=ExtResource("1_dwyiq")]
-position = Vector2(1217, 25)
-shooting_delay = 0.001
-target_type = 1
-inaccuracy_amount = 100.0
-full_accuracy_range = 150.0
-shooting_range = 800.0
-bullet_conf = ExtResource("2_dn5ey")
-
-[node name="EnemyGunComponent3" parent="." instance=ExtResource("1_dwyiq")]
-position = Vector2(1275, 73)
-shooting_delay = 0.001
-target_type = 1
-inaccuracy_amount = 100.0
-full_accuracy_range = 150.0
-shooting_range = 800.0
-bullet_conf = ExtResource("2_dn5ey")
-
-[node name="EnemyGunComponent2" parent="." instance=ExtResource("1_dwyiq")]
-position = Vector2(1367, 41)
-shooting_delay = 0.001
-target_type = 1
-inaccuracy_amount = 100.0
-full_accuracy_range = 150.0
-shooting_range = 800.0
-bullet_conf = ExtResource("2_dn5ey")
-
 [node name="Player" parent="." instance=ExtResource("1_kyxg0")]
 isAutoFly = false
 
@@ -82,10 +55,16 @@ max_total_spawns = 100
 
 [node name="TextureRect" type="TextureRect" parent="."]
 z_index = -4096
-offset_left = -5990.0
-offset_top = -3913.0
-offset_right = 6976.0
-offset_bottom = 4660.0
+custom_minimum_size = Vector2(6000, 60000)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -38498.0
+offset_top = -30000.0
+offset_right = 37186.0
+offset_bottom = 30000.0
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
 texture = ExtResource("6_lmyl5")
 stretch_mode = 1

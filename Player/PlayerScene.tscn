@@ -67,14 +67,17 @@ animations = [{
 radius = 3.99999
 height = 22.0
 
-[sub_resource type="Gradient" id="Gradient_als3j"]
-offsets = PackedFloat32Array(0, 0.446735, 1)
-colors = PackedColorArray(0.975664, 4.57242e-06, 1.54018e-06, 1, 1, 1, 0, 1, 0, 0.901961, 0, 1)
+[sub_resource type="Gradient" id="Gradient_gq3up"]
+offsets = PackedFloat32Array(0.0824742, 1)
+colors = PackedColorArray(0, 0.447059, 0, 1, 0, 1, 0, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_4jn5v"]
-gradient = SubResource("Gradient_als3j")
+gradient = SubResource("Gradient_gq3up")
 width = 256
 height = 32
+fill = 1
+fill_from = Vector2(0.233803, 0)
+fill_to = Vector2(0.729577, 0.585916)
 
 [node name="CharacterBody2D" type="CharacterBody2D" groups=["Player"]]
 z_index = 1
