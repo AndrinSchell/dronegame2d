@@ -3,7 +3,7 @@ class_name PlayerController
 
 # combat todo:
 # use reload and delay variables
-
+@onready var debug_lb : Label= $CanvasLayer/Control/VBoxContainer/HBoxContainer/DebugLabel
 
 @export_category("Movement")
 @export var SPEED = 400.0
@@ -26,6 +26,8 @@ var input_vector = Vector2.ZERO
 @onready var turret_marker = $AnimatedSprite2D/Turret/TurretMarker
 @onready var shooting_timer = $AnimatedSprite2D/Turret/ShootingTimer
 @export var shooting_delay_s : float = 0.15
+@export var shooting_delay_min : float = 0.01
+var current_shooting_delay : float 
 @export var reload_time_s : float = 2.0
 @export var Ammo : int
 var shots_left : int 
@@ -33,18 +35,31 @@ var shots_left : int
 
 #Energy System
 @export_category("Energy System")
-
+enum EnergyCategory {GUN, MOVEMENT, SHIELD}
+@export var max_energy : float = 150
+@export var max_mov_energy: float = 100
+var current_mov_energy: float = 50
+@export var max_gun_energy: float = 100
+var current_gun_energy: float = 50
+@export var max_shield_energy: float = 100
+var current_shield_energy: float = 50
+var active_energy_types :int =  3
+@export var available_energy : float = 150
 
 func _ready() -> void:
 	GameManager.Player = self
 	velocity = Vector2.UP
 	rambox.add_to_group("PlayerBullet")
+	current_shooting_delay = shooting_delay_s
 
 func _physics_process(delta: float) -> void:
 	# Shooting
 	sprite.rotation = get_angle_to(get_global_mouse_position())
 	if Input.is_action_pressed("Shoot"):
+		divertEnergy(EnergyCategory.GUN, 10)
 		shoot()
+	else:
+		divertEnergy(EnergyCategory.GUN, 1,true)
 	
 	# Movement	
 	input_vector = Input.get_vector("MoveLeft", "MoveRight", "MoveForward", "MoveBackward")
@@ -53,6 +68,7 @@ func _physics_process(delta: float) -> void:
 	input_vector = input_vector.normalized()
 	
 	if Input.is_action_pressed("Boost"):
+		divertEnergy(EnergyCategory.MOVEMENT, 10)
 		velocity = velocity.lerp(Vector2(velocity.normalized() + input_vector).normalized()  * BOOSTSPEED, ACCELERATION)
 	else:
 		if velocity.length() > SPEED:
@@ -60,12 +76,37 @@ func _physics_process(delta: float) -> void:
 		#No Input (vector(0,0) is false)
 		if not input_vector:
 			velocity = velocity.lerp(Vector2.ZERO, DECELERATION)
+			
 		else:
 			velocity = velocity.lerp(Vector2(velocity.normalized() + input_vector * 6).normalized() * SPEED, ACCELERATION)
-		
+
 		
 	look_at(position + velocity)
 	move_and_slide()
+	
+func divertEnergy(to: EnergyCategory, amount:float, awayFrom:bool = false):
+	var actual_amount = (amount / available_energy) / active_energy_types
+	print(actual_amount)
+	if awayFrom:
+		actual_amount *= -1
+	match to:
+		EnergyCategory.MOVEMENT:
+			current_mov_energy 		+= actual_amount
+			current_gun_energy 		-= actual_amount
+			current_shield_energy	-= actual_amount
+		EnergyCategory.GUN:
+			current_mov_energy 		-= actual_amount
+			current_gun_energy 		+= actual_amount
+			current_shield_energy	-= actual_amount
+		EnergyCategory.SHIELD:
+			current_mov_energy 		-= actual_amount
+			current_gun_energy 		-= actual_amount
+			current_shield_energy	+= actual_amount
+	
+	current_mov_energy 		= clampf(current_mov_energy,0,max_mov_energy)
+	current_gun_energy 		= clampf(current_gun_energy,0,max_gun_energy)
+	current_shield_energy	= clampf(current_shield_energy,0,max_shield_energy)
+	debug_lb.text = str(current_gun_energy) + ":g|m:" + str(current_mov_energy) + "|" + str(current_shield_energy) + "s|" 
 
 func _on_health_component_on_health_depleted() -> void:
 	#print("DEATH")
@@ -77,7 +118,7 @@ func shoot() -> void:
 		return
 	else:
 		shooting_timer.start(shooting_delay_s)
-	
+	current_shooting_delay = clampf(shooting_delay_s - (shooting_delay_s * (current_gun_energy/max_gun_energy)),shooting_delay_min,shooting_delay_s)
 	if PrimaryBulletClass == null:
 		return
 	var bulletNode : Node2D = GameManager.spawnBullet(PrimaryBulletClass, turret_marker.global_position,bullet_conf)
