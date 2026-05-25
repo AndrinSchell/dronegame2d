@@ -26,9 +26,7 @@ func _physics_process(delta: float) -> void:
 		velocity = Vector2.ZERO
 		move_and_slide()
 		return
-	
-	
-	
+
 	if reaction % REACTION_FRAME == 0:
 		input_vector = position.direction_to(GameManager.Player.position + OffsetVector)
 		input_vector = input_vector.normalized()
@@ -45,9 +43,6 @@ func _physics_process(delta: float) -> void:
 		OffsetVector = Vector2(randf_range(FollowOffsetRange * -1,FollowOffsetRange),randf_range(FollowOffsetRange* -1,FollowOffsetRange))
 		OffsetVecIt = 0
 
-
-
-	
 	CurrentAcceleration = clamp((distanceToPlayer / FullAccelerationDistance) * MAXACCELERATION, MINACCELERATION, MAXACCELERATION)
 	look_at(position + velocity)
 		

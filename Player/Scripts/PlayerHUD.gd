@@ -1,13 +1,14 @@
 extends CanvasLayer
 
-@onready var HealthComponent = $"../HealthComponent"
-@onready var DebugLabel = $Control/GridContainer/DebugLabel
+#@onready var HealthComponent = $"../HealthComponent"
+#@onready var DebugLabel = $Control/GridContainer/DebugLabel
 
 func _process(delta: float) -> void:
-	DebugLabel.text = str(get_parent().velocity.length())
+	pass
+	#DebugLabel.text = str(get_parent().velocity.length())
 
 func _on_health_component_on_health_changed() -> void:
-	DebugLabel.text = str(HealthComponent.current_health)
+	#DebugLabel.text = str(HealthComponent.current_health)
 	pass # Replace with function body.
 
 

@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3 uid="uid://d2pa7k88i58e0"]
+[gd_scene load_steps=25 format=3 uid="uid://d2pa7k88i58e0"]
 
 [ext_resource type="Script" uid="uid://bwmpiscucyobc" path="res://Player/Scripts/PlayerController.gd" id="1_ihrqt"]
 [ext_resource type="Texture2D" uid="uid://bb32sl7yvwere" path="res://Spritesheets/Player/drone1-Sheet.png" id="1_y8fci"]
@@ -10,6 +10,9 @@
 [ext_resource type="Texture2D" uid="uid://8l1vm3xppiux" path="res://Spritesheets/Player/drone1-turret.png" id="4_h43k5"]
 [ext_resource type="PackedScene" uid="uid://coj8068sspe2v" path="res://System/health_component.tscn" id="5_rldes"]
 [ext_resource type="Script" uid="uid://bcpxqf051t80" path="res://Player/Scripts/PlayerHUD.gd" id="8_ldxud"]
+[ext_resource type="PackedScene" uid="uid://c5kttfkvc3y3x" path="res://System/UI/HealthBar.tscn" id="11_7d6og"]
+[ext_resource type="Texture2D" uid="uid://df7lmdisencdg" path="res://Spritesheets/UI/HUD_HB_Under.png" id="12_gq3up"]
+[ext_resource type="Texture2D" uid="uid://dow4hdkjttvyv" path="res://Spritesheets/UI/HUD_HB_Over.png" id="13_als3j"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_y8fci"]
 radius = 7.0
@@ -63,6 +66,15 @@ animations = [{
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_b3kip"]
 radius = 3.99999
 height = 22.0
+
+[sub_resource type="Gradient" id="Gradient_als3j"]
+offsets = PackedFloat32Array(0, 0.446735, 1)
+colors = PackedColorArray(0.975664, 4.57242e-06, 1.54018e-06, 1, 1, 1, 0, 1, 0, 0.901961, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_4jn5v"]
+gradient = SubResource("Gradient_als3j")
+width = 256
+height = 32
 
 [node name="CharacterBody2D" type="CharacterBody2D" groups=["Player"]]
 z_index = 1
@@ -130,21 +142,48 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="GridContainer" type="GridContainer" parent="CanvasLayer/Control"]
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Control"]
 layout_mode = 1
-anchors_preset = 15
+anchors_preset = 10
 anchor_right = 1.0
-anchor_bottom = 1.0
+offset_bottom = 32.0
 grow_horizontal = 2
-grow_vertical = 2
-columns = 3
 
-[node name="TextureProgressBar" type="TextureProgressBar" parent="CanvasLayer/Control/GridContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Control/VBoxContainer"]
 layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+alignment = 1
 
-[node name="DebugLabel" type="Label" parent="CanvasLayer/Control/GridContainer"]
+[node name="DebugLabel" type="Label" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer"]
 layout_mode = 2
+size_flags_horizontal = 3
 text = "Debug Label"
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="CanvasLayer/Control"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -32.0
+offset_bottom = 6.0
+grow_horizontal = 0
+theme_override_constants/separation = 20
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Control/VBoxContainer2"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="TextureProgressBar" parent="CanvasLayer/Control/VBoxContainer2/MarginContainer" node_paths=PackedStringArray("health_component") instance=ExtResource("11_7d6og")]
+layout_mode = 2
+value = 60.0
+texture_under = ExtResource("12_gq3up")
+texture_over = ExtResource("13_als3j")
+texture_progress = SubResource("GradientTexture2D_4jn5v")
+health_component = NodePath("../../../../../HealthComponent")
 
 [connection signal="on_health_changed" from="HealthComponent" to="." method="_on_health_component_on_health_changed"]
 [connection signal="on_health_changed" from="HealthComponent" to="CanvasLayer" method="_on_health_component_on_health_changed"]

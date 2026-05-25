@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://c5kttfkvc3y3x"]
+
+[ext_resource type="Script" uid="uid://cqajq2cfgb3w3" path="res://System/Scripts/UI/health_bar.gd" id="1_bg53p"]
+
+[node name="TextureProgressBar" type="TextureProgressBar"]
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_bg53p")
