@@ -31,10 +31,6 @@ var input_vector = Vector2.ZERO
 var shots_left : int 
 @onready var rambox = $HitBoxComponent
 
-#Energy System
-@export_category("Energy System")
-
-
 func _ready() -> void:
 	GameManager.Player = self
 	velocity = Vector2.UP
