@@ -45,6 +45,8 @@ var current_gun_energy: float = 50
 var current_shield_energy: float = 50
 var active_energy_types :int =  3
 @export var available_energy : float = 150
+var isBoosting = false
+var isShooting = true
 
 func _ready() -> void:
 	GameManager.Player = self
@@ -56,10 +58,9 @@ func _physics_process(delta: float) -> void:
 	# Shooting
 	sprite.rotation = get_angle_to(get_global_mouse_position())
 	if Input.is_action_pressed("Shoot"):
-		divertEnergy(EnergyCategory.GUN, 10)
 		shoot()
 	else:
-		divertEnergy(EnergyCategory.GUN, 1,true)
+		isShooting = false
 	
 	# Movement	
 	input_vector = Input.get_vector("MoveLeft", "MoveRight", "MoveForward", "MoveBackward")
@@ -68,9 +69,11 @@ func _physics_process(delta: float) -> void:
 	input_vector = input_vector.normalized()
 	
 	if Input.is_action_pressed("Boost"):
-		divertEnergy(EnergyCategory.MOVEMENT, 10)
+		isBoosting = true
+		
 		velocity = velocity.lerp(Vector2(velocity.normalized() + input_vector).normalized()  * BOOSTSPEED, ACCELERATION)
 	else:
+		isBoosting = false
 		if velocity.length() > SPEED:
 			velocity = velocity.lerp(velocity.limit_length(SPEED), DECELERATION_BOOST)
 		#No Input (vector(0,0) is false)
@@ -80,8 +83,20 @@ func _physics_process(delta: float) -> void:
 		else:
 			velocity = velocity.lerp(Vector2(velocity.normalized() + input_vector * 6).normalized() * SPEED, ACCELERATION)
 
-		
+	if isBoosting and isShooting:
+		divertEnergy(EnergyCategory.SHIELD, 50, true)
+	elif isBoosting:
+		divertEnergy(EnergyCategory.MOVEMENT, 100, false)
+	elif isShooting:
+		divertEnergy(EnergyCategory.GUN, 100, false)
+	else:
+		divertEnergy(EnergyCategory.SHIELD, 10, false)
+
 	look_at(position + velocity)
+	look_at(position + velocity)
+	look_at(position + velocity)
+	look_at(position + velocity)
+	
 	move_and_slide()
 	
 func divertEnergy(to: EnergyCategory, amount:float, awayFrom:bool = false):
@@ -114,6 +129,7 @@ func _on_health_component_on_health_depleted() -> void:
 	health_component.set_Health(100.0)
 	
 func shoot() -> void:
+	isShooting = true
 	if !shooting_timer.is_stopped():
 		return
 	else:
